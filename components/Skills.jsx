@@ -1,44 +1,37 @@
 'use client';
 
-import { useRef, useEffect, useState } from 'react';
 import styles from './Skills.module.css';
 import SectionHeader from './SectionHeader';
 import { skillCategories } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Skills() {
-    const [animated, setAnimated] = useState(false);
-    const sectionRef = useRef(null);
     const { lang } = useLanguage();
 
     const categories = skillCategories[lang] ?? skillCategories.en;
     const header = skillCategories.sectionHeader[lang] ?? skillCategories.sectionHeader.en;
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setAnimated(true);
-                    observer.disconnect();
-                }
-            },
-            { threshold: 0.3 },
-        );
-
-        if (sectionRef.current) observer.observe(sectionRef.current);
-        return () => observer.disconnect();
-    }, []);
-
     return (
         <section className="section section-even" id="skills">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
-                <div className={styles.skillsContainer} ref={sectionRef}>
-                    {categories.map((category) => (
-                        <div key={category.title} className={styles.skillsCategory}>
-                            <h3 className={styles.skillsCategoryTitle}>
-                                <i className={category.icon}></i> {category.title}
-                            </h3>
+                <div className={styles.skillsContainer}>
+                    {categories.map((category, categoryIndex) => (
+                        <article key={category.title} className={styles.skillsCategory}>
+                            <div className={styles.categoryHeader}>
+                                <div className={styles.categoryIcon} aria-hidden="true">
+                                    <i className={category.icon}></i>
+                                </div>
+                                <div className={styles.categoryHeading}>
+                                    <span className={styles.categoryIndex}>
+                                        0{categoryIndex + 1}
+                                    </span>
+                                    <h3 className={styles.skillsCategoryTitle}>{category.title}</h3>
+                                </div>
+                                <span className={styles.skillCount}>
+                                    {String(category.skills.length).padStart(2, '0')}
+                                </span>
+                            </div>
                             <div className={styles.skillItems}>
                                 {category.skills.map((skill) => (
                                     <div key={skill.name} className={styles.skillItem}>
@@ -48,16 +41,23 @@ export default function Skills() {
                                                 {skill.percent}%
                                             </span>
                                         </div>
-                                        <div className={styles.skillBar}>
+                                        <div
+                                            className={styles.skillBar}
+                                            role="progressbar"
+                                            aria-label={`${skill.name} proficiency`}
+                                            aria-valuemin="0"
+                                            aria-valuemax="100"
+                                            aria-valuenow={skill.percent}
+                                        >
                                             <div
-                                                className={`${styles.skillFill} ${animated ? styles.animated : ''}`}
-                                                style={{ '--skill-width': `${skill.percent}%` }}
-                                            ></div>
+                                                className={styles.skillFill}
+                                                style={{ width: `${skill.percent}%` }}
+                                            />
                                         </div>
                                     </div>
                                 ))}
                             </div>
-                        </div>
+                        </article>
                     ))}
                 </div>
             </div>
