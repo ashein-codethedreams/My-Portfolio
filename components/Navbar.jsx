@@ -54,11 +54,7 @@ export default function Navbar() {
             aria-label={isJa ? 'メインナビゲーション' : 'Primary navigation'}
         >
             {menuOpen && (
-                <div
-                    className={styles.navBackdrop}
-                    onClick={closeMenu}
-                    aria-hidden="true"
-                />
+                <div className={styles.navBackdrop} onClick={closeMenu} aria-hidden="true" />
             )}
             <div className={`container ${styles.navContainer}`}>
                 <a href="#home" className={styles.navLogo} onClick={closeMenu}>

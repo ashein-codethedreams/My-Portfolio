@@ -26,7 +26,6 @@ export const heroData = {
         en: 'Aye Myat Mon',
         ja: 'エーミャッモン',
     },
-    image: '/images/hero-illustration.png',
     socials: [
         { href: 'https://github.com/ashein-codethedreams', icon: 'github', label: 'GitHub' },
         {
@@ -67,7 +66,11 @@ export const aboutData = {
     },
     en: {
         paragraphs: [
-            "I'm a dedicated Frontend Developer with <strong>3+ years of experience</strong> building modern web applications. I specialize in React, Next.js, and TypeScript, creating seamless user interfaces that combine visual appeal and high performance.",
+            {
+                before: "I'm a dedicated Frontend Developer with ",
+                strong: '3+ years of experience',
+                after: ' building modern web applications. I specialize in React, Next.js, and TypeScript, creating seamless user interfaces that combine visual appeal and high performance.',
+            },
             'My approach combines clean code practices with creative problem-solving to deliver solutions that exceed expectations. I believe in continuous learning and staying at the forefront of web technologies.',
         ],
         expertise: [
@@ -87,7 +90,11 @@ export const aboutData = {
     },
     ja: {
         paragraphs: [
-            'React・Next.js・TypeScriptを専門とする、<strong>3年以上の実務経験</strong>を持つフロントエンドエンジニアです。視覚的に優れ、高パフォーマンスなUIの設計・構築を得意としています。',
+            {
+                before: 'React・Next.js・TypeScriptを専門とする、',
+                strong: '3年以上の実務経験',
+                after: 'を持つフロントエンドエンジニアです。視覚的に優れ、高パフォーマンスなUIの設計・構築を得意としています。',
+            },
             'クリーンなコードとクリエイティブな問題解決を組み合わせ、期待を超えるソリューションを提供します。継続的な学習とWeb技術の最前線を追い続けることを大切にしています。',
         ],
         expertise: [
@@ -335,7 +342,7 @@ export const experienceData = {
         {
             company: 'Global Innovation Consulting (GIC) 株式会社',
             role: 'ITプログラマー',
-            location: '東京 / ヤンゴン',
+            location: 'ヤンゴン、ミャンマー',
             period: '2025年1月 ～ 2026年2月',
             description:
                 'クライアント企業向けシステム開発ポータルサイトの構築・移行、およびテスト設計とコーディングを担当。',
@@ -361,7 +368,7 @@ export const experienceData = {
         {
             company: 'Digital Base IT Company',
             role: 'React開発エンジニア',
-            location: 'ヤンゴン、ミャンマー',
+            location: 'マンダレー / ヤンゴン、ミャンマー',
             period: '2023年2月 ～ 2024年12月',
             description:
                 '専任フロントエンドデベロッパーとして、システム基本設計・API連携・ステート管理等を担当。',

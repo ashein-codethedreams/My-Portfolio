@@ -10,12 +10,13 @@ const inter = Inter({
 
 const notoSansJP = Noto_Sans_JP({
     subsets: ['latin'],
-    weight: ['300', '400', '500', '600', '700', '800'],
+    weight: ['400', '500', '700'],
     variable: '--font-noto-jp',
     preload: false,
 });
 
 export const metadata = {
+    metadataBase: new URL('https://portfolio.enttnine.online'),
     title: 'エーミャッモン | Frontend Software Developer - Portfolio',
     description:
         'Portfolio of エーミャッモン, a passionate Frontend Software Developer specializing in React, Next.js, and modern web technologies.',
@@ -24,10 +25,11 @@ export const metadata = {
         description:
             'Explore the portfolio of エーミャッモン, featuring an interactive macOS IDE coding mockup, vertical experience timelines, and printable A4 resumes.',
         type: 'website',
-        locale: 'en_US',
+        locale: 'ja_JP',
+        alternateLocale: ['en_US'],
         images: [
             {
-                url: 'https://portfolio.enttnine.online/og-image.png',
+                url: '/og-image.png',
                 width: 1200,
                 height: 630,
                 alt: 'エーミャッモン | Frontend Software Developer Portfolio',
@@ -39,10 +41,7 @@ export const metadata = {
         title: 'エーミャッモン | Frontend Software Developer - Portfolio',
         description:
             'Explore the portfolio of エーミャッモン, featuring an interactive macOS IDE coding mockup, vertical experience timelines, and printable A4 resumes.',
-        images: ['https://portfolio.enttnine.online/og-image.png'],
-    },
-    icons: {
-        icon: '/icon.png',
+        images: ['/og-image.png'],
     },
 };
 

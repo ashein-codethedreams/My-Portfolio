@@ -30,7 +30,6 @@ export default function About() {
                                     width={340}
                                     height={400}
                                     className={styles.profilePhoto}
-                                    priority
                                 />
                             </div>
                             {/* Floating availability badge */}
@@ -55,12 +54,18 @@ export default function About() {
 
                     {/* Content Column */}
                     <Reveal className={styles.aboutContent}>
-                        {t.paragraphs.map((text, i) => (
-                            <p
-                                key={i}
-                                className={styles.aboutText}
-                                dangerouslySetInnerHTML={{ __html: text }}
-                            />
+                        {t.paragraphs.map((paragraph, i) => (
+                            <p key={i} className={styles.aboutText}>
+                                {typeof paragraph === 'string' ? (
+                                    paragraph
+                                ) : (
+                                    <>
+                                        {paragraph.before}
+                                        <strong>{paragraph.strong}</strong>
+                                        {paragraph.after}
+                                    </>
+                                )}
+                            </p>
                         ))}
                         <div className={styles.expertiseCards}>
                             {t.expertise.map((item) => (

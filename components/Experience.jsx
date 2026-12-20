@@ -24,8 +24,8 @@ function ExperienceCard({ item }) {
                 </p>
                 <p className={styles.timelineDescription}>{item.description}</p>
                 <ul className={styles.timelineHighlights}>
-                    {item.highlights.map((highlight, idx) => (
-                        <li key={idx}>
+                    {item.highlights.map((highlight) => (
+                        <li key={highlight}>
                             <Icon name="check-circle" size={15} /> {highlight}
                         </li>
                     ))}
@@ -60,8 +60,8 @@ export default function Experience() {
                 {/* Timeline list */}
                 <div className={styles.timelineContainer}>
                     <div className={styles.timelineLine}></div>
-                    {list.map((item, index) => (
-                        <ExperienceCard key={index} item={item} />
+                    {list.map((item) => (
+                        <ExperienceCard key={`${item.company}-${item.period}`} item={item} />
                     ))}
                 </div>
             </div>

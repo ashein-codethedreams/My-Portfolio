@@ -90,7 +90,11 @@ export default function CodeMockup() {
                                     onClick={() => setActiveFile(file.name)}
                                     aria-pressed={activeFile === file.name}
                                 >
-                                    <Icon name={file.icon} size={14} style={{ color: file.color }} />
+                                    <Icon
+                                        name={file.icon}
+                                        size={14}
+                                        style={{ color: file.color }}
+                                    />
                                     <span>{file.name}</span>
                                 </button>
                             </li>
