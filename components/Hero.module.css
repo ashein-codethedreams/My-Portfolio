@@ -20,7 +20,7 @@
     pointer-events: none;
     background: radial-gradient(
         600px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(108, 99, 255, 0.04) 0%,
+        rgba(157, 202, 120, 0.1) 0%,
         transparent 70%
     );
     z-index: 0;
@@ -30,14 +30,13 @@
 [data-theme='dark'] .spotlight {
     background: radial-gradient(
         800px circle at var(--mouse-x, -999px) var(--mouse-y, -999px),
-        rgba(97, 218, 251, 0.05) 0%,
-        rgba(108, 99, 255, 0.03) 40%,
+        rgba(157, 202, 120, 0.08) 0%,
         transparent 70%
     );
 }
 
 [data-theme='dark'] .hero {
-    background: linear-gradient(135deg, #0b1120 0%, #0e1628 50%, #0d1835 100%);
+    background: linear-gradient(135deg, #0b111a 0%, #0e1722 50%, #0b111a 100%);
 }
 
 .hero::before {
@@ -58,7 +57,6 @@
 
 .heroContainer {
     display: grid;
-    grid-template-columns: 1fr 1fr;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(40px, 6vw, 96px);
     align-items: center;
@@ -83,7 +81,7 @@
 }
 
 .heroEyebrow span {
-    color: var(--primary-start);
+    color: var(--accent-text);
     font-variant-numeric: tabular-nums;
 }
 
@@ -197,35 +195,6 @@
     padding-left: 48px;
 }
 
-.heroImageWrapper {
-    position: relative;
-    max-width: 500px;
-    animation: float 6s ease-in-out infinite;
-}
-
-.heroImageWrapper img {
-    transition: opacity 0.4s ease;
-    border-radius: var(--radius-lg);
-}
-
-[data-theme='dark'] .heroImageWrapper {
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-}
-
-.heroBlob {
-    position: absolute;
-    top: -10%;
-    left: -10%;
-    width: 120%;
-    height: 120%;
-    background: var(--primary-start);
-    opacity: 0.08;
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-    z-index: -1;
-    animation: blob 8s ease-in-out infinite;
-}
-
 .heroScrollIndicator {
     position: absolute;
     bottom: 30px;
@@ -243,7 +212,7 @@
     justify-content: center;
     background: var(--bg-card);
     box-shadow: var(--shadow-md);
-    color: var(--primary-start);
+    color: var(--accent-text);
     font-size: 0.9rem;
     transition: background var(--transition-theme);
 }
@@ -304,10 +273,6 @@
 
     .heroContent {
         order: -1;
-    }
-
-    .heroImageWrapper {
-        max-width: 350px;
     }
 
     .heroScrollIndicator {

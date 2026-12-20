@@ -10,7 +10,7 @@
     gap: 22px;
     min-width: 0;
     padding: 28px;
-    background: var(--bg-primary);
+    background: var(--bg-card);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-subtle);
     transition:
@@ -45,7 +45,7 @@
 }
 
 .projectNumber {
-    color: var(--primary-start);
+    color: var(--accent-text);
     font-size: 0.8rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;

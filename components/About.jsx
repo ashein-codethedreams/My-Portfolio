@@ -15,7 +15,7 @@ export default function About() {
     const header = aboutData.sectionHeader[lang] ?? aboutData.sectionHeader.en;
 
     return (
-        <section className="section" id="about">
+        <section className="section section-even" id="about">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
                 <div className={styles.aboutContainer} ref={ref}>

@@ -47,7 +47,7 @@ export default function Experience() {
     const header = experienceData.sectionHeader[lang] ?? experienceData.sectionHeader.en;
 
     return (
-        <section className="section" id="experience">
+        <section className="section section-even" id="experience">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
 

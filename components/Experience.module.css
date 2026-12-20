@@ -26,11 +26,8 @@
 .statNumber {
     display: block;
     font-size: 2rem;
-    font-weight: 850;
-    background: var(--primary-gradient);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    font-weight: 800;
+    color: var(--accent-text);
     margin-bottom: 6px;
 }
 
@@ -120,7 +117,7 @@
 
 .timelinePeriod {
     font-size: 0.9rem;
-    color: var(--primary-start);
+    color: var(--accent-text);
     font-weight: 600;
 }
 
@@ -168,10 +165,12 @@
     line-height: 1.6;
 }
 
-.timelineHighlights i {
-    color: var(--primary-start);
+.timelineHighlights i,
+.timelineHighlights svg {
+    color: var(--accent-text);
     font-size: 0.85rem;
     margin-top: 4px;
+    flex-shrink: 0;
 }
 
 /* Responsiveness */

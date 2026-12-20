@@ -57,7 +57,7 @@ export default function Certificates() {
     const header = certificates.sectionHeader[lang] ?? certificates.sectionHeader.en;
 
     return (
-        <section className="section section-even" id="certificates">
+        <section className="section" id="certificates">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
                 <div className={styles.certificatesGrid}>

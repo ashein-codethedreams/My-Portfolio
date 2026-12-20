@@ -13,7 +13,7 @@ export default function Contact() {
     const header = contactData.sectionHeader[lang] ?? contactData.sectionHeader.en;
 
     return (
-        <section className="section section-even" id="contact">
+        <section className="section" id="contact">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
                 <div className={styles.contactContainer}>
