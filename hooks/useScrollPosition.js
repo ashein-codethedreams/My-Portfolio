@@ -8,13 +8,17 @@ export function useScrollPosition(threshold = 50) {
 
     useEffect(() => {
         const handleScroll = () => {
-            const currentScroll = window.pageYOffset;
+            const currentScroll = window.scrollY;
             setScrolled(currentScroll > threshold);
             setShowBackToTop(currentScroll > 500);
         };
 
+        const frame = window.requestAnimationFrame(handleScroll);
         window.addEventListener('scroll', handleScroll, { passive: true });
-        return () => window.removeEventListener('scroll', handleScroll);
+        return () => {
+            window.cancelAnimationFrame(frame);
+            window.removeEventListener('scroll', handleScroll);
+        };
     }, [threshold]);
 
     return { scrolled, showBackToTop };

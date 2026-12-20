@@ -12,14 +12,19 @@ import BackToTop from '@/components/BackToTop';
 export default function Home() {
     return (
         <>
+            <a href="#main-content" className="skip-link">
+                Skip to content
+            </a>
             <Navbar />
-            <Hero />
-            <About />
-            <Projects />
-            <Skills />
-            <Certificates />
-            <Experience />
-            <Contact />
+            <main id="main-content">
+                <Hero />
+                <About />
+                <Projects />
+                <Skills />
+                <Certificates />
+                <Experience />
+                <Contact />
+            </main>
             <Footer />
             <BackToTop />
         </>

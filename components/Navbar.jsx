@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import styles from './Navbar.module.css';
 import { navLinks } from '@/data/portfolio';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
@@ -11,6 +11,7 @@ import Icon from './Icon';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
+    const hamburgerRef = useRef(null);
     const { scrolled } = useScrollPosition();
     const { theme, toggleTheme, mounted: themeMounted } = useTheme();
     const { lang, toggleLang, mounted: langMounted } = useLanguage();
@@ -30,39 +31,37 @@ export default function Navbar() {
     }, [menuOpen]);
 
     useEffect(() => {
-        const handleClickOutside = (e) => {
-            if (
-                menuOpen &&
-                !e.target.closest(`.${styles.navMenu}`) &&
-                !e.target.closest(`.${styles.hamburger}`) &&
-                !e.target.closest(`.${styles.themeToggle}`) &&
-                !e.target.closest(`.${styles.langToggle}`)
-            ) {
+        if (!menuOpen) return undefined;
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
                 setMenuOpen(false);
+                hamburgerRef.current?.focus();
             }
         };
-        document.addEventListener('click', handleClickOutside);
-        return () => document.removeEventListener('click', handleClickOutside);
-    }, [menuOpen]);
 
-    const handleLinkClick = (e, href) => {
-        e.preventDefault();
-        closeMenu();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-    };
+        document.addEventListener('keydown', handleKeyDown);
+        return () => document.removeEventListener('keydown', handleKeyDown);
+    }, [menuOpen]);
 
     const isDark = theme === 'dark';
     const isJa = lang === 'ja';
 
     return (
-        <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`} id="navbar">
+        <nav
+            className={`${styles.navbar} ${scrolled ? styles.scrolled : ''}`}
+            id="navbar"
+            aria-label={isJa ? 'メインナビゲーション' : 'Primary navigation'}
+        >
+            {menuOpen && (
+                <div
+                    className={styles.navBackdrop}
+                    onClick={closeMenu}
+                    aria-hidden="true"
+                />
+            )}
             <div className={`container ${styles.navContainer}`}>
-                <a
-                    href="#home"
-                    className={styles.navLogo}
-                    onClick={(e) => handleLinkClick(e, '#home')}
-                >
+                <a href="#home" className={styles.navLogo} onClick={closeMenu}>
                     <span className="logo-gradient">Portfolio</span>
                 </a>
 
@@ -70,17 +69,21 @@ export default function Navbar() {
                     id="primary-navigation"
                     className={`${styles.navMenu} ${menuOpen ? styles.active : ''}`}
                 >
-                    {links.map((link) => (
-                        <li key={link.href}>
-                            <a
-                                href={link.href}
-                                className={`${styles.navLink} ${activeId === link.href.replace('#', '') ? styles.activeLink : ''}`}
-                                onClick={(e) => handleLinkClick(e, link.href)}
-                            >
-                                {link.label}
-                            </a>
-                        </li>
-                    ))}
+                    {links.map((link) => {
+                        const isActive = activeId === link.href.replace('#', '');
+                        return (
+                            <li key={link.href}>
+                                <a
+                                    href={link.href}
+                                    className={`${styles.navLink} ${isActive ? styles.activeLink : ''}`}
+                                    aria-current={isActive ? 'location' : undefined}
+                                    onClick={closeMenu}
+                                >
+                                    {link.label}
+                                </a>
+                            </li>
+                        );
+                    })}
                 </ul>
 
                 <div className={styles.navActions}>
@@ -126,6 +129,8 @@ export default function Navbar() {
 
                     {/* Hamburger */}
                     <button
+                        ref={hamburgerRef}
+                        type="button"
                         className={`${styles.hamburger} ${menuOpen ? styles.hamburgerActive : ''}`}
                         onClick={toggleMenu}
                         aria-label="Toggle navigation menu"

@@ -6,9 +6,11 @@ import Icon from './Icon';
 import Reveal from './Reveal';
 import { certificates } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
-function CertificateCard({ cert }) {
+function CertificateCard({ cert, disableTilt }) {
     const handleMouseMove = (e) => {
+        if (disableTilt || !window.matchMedia('(pointer: fine)').matches) return;
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
@@ -22,6 +24,7 @@ function CertificateCard({ cert }) {
     };
 
     const handleMouseLeave = (e) => {
+        if (disableTilt) return;
         const card = e.currentTarget;
         card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
         card.style.transition = 'transform 0.4s ease-out';
@@ -50,6 +53,7 @@ function CertificateCard({ cert }) {
 
 export default function Certificates() {
     const { lang } = useLanguage();
+    const prefersReducedMotion = usePrefersReducedMotion();
 
     const list = certificates[lang] ?? certificates.en;
     const header = certificates.sectionHeader[lang] ?? certificates.sectionHeader.en;
@@ -60,7 +64,11 @@ export default function Certificates() {
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
                 <div className={styles.certificatesGrid}>
                     {list.map((cert) => (
-                        <CertificateCard key={cert.title} cert={cert} />
+                        <CertificateCard
+                            key={cert.title}
+                            cert={cert}
+                            disableTilt={prefersReducedMotion}
+                        />
                     ))}
                 </div>
             </div>

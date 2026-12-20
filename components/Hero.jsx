@@ -93,12 +93,6 @@ export default function Hero() {
         return () => clearTimeout(timer);
     }, [prefersReducedMotion, roles]);
 
-    const handleSmoothScroll = (e, href) => {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-    };
-
     return (
         <section className={styles.hero} id="home" ref={heroRef}>
             <div className={styles.spotlight}></div>
@@ -122,11 +116,7 @@ export default function Hero() {
                     </p>
                     <p className={styles.heroDescription}>{t.description}</p>
                     <div className={styles.heroCta}>
-                        <a
-                            href="#contact"
-                            className="btn btn-primary"
-                            onClick={(e) => handleSmoothScroll(e, '#contact')}
-                        >
+                        <a href="#contact" className="btn btn-primary">
                             <Icon name="send" size={16} /> {t.cta.contact}
                         </a>
                         <a
@@ -155,11 +145,7 @@ export default function Hero() {
                 </div>
             </div>
             <div className={styles.heroScrollIndicator}>
-                <a
-                    href="#about"
-                    aria-label="Scroll down"
-                    onClick={(e) => handleSmoothScroll(e, '#about')}
-                >
+                <a href="#about" aria-label="Scroll down">
                     <Icon name="chevron-down" size={18} />
                 </a>
             </div>

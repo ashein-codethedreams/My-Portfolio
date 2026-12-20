@@ -10,22 +10,12 @@ export default function Footer() {
 
     const t = footerData[lang] ?? footerData.en;
 
-    const handleSmoothScroll = (e, href) => {
-        e.preventDefault();
-        const target = document.querySelector(href);
-        if (target) target.scrollIntoView({ behavior: 'smooth' });
-    };
-
     return (
         <footer className={styles.footer}>
             <div className="container">
                 <div className={styles.footerContent}>
                     <div className={styles.footerBrand}>
-                        <a
-                            href="#home"
-                            className={`${styles.footerLogo} logo-gradient`}
-                            onClick={(e) => handleSmoothScroll(e, '#home')}
-                        >
+                        <a href="#home" className={`${styles.footerLogo} logo-gradient`}>
                             {footerData.brand}
                         </a>
                         <p>{t.tagline}</p>
@@ -35,12 +25,7 @@ export default function Footer() {
                         <ul>
                             {t.quickLinks.map((link) => (
                                 <li key={link.href}>
-                                    <a
-                                        href={link.href}
-                                        onClick={(e) => handleSmoothScroll(e, link.href)}
-                                    >
-                                        {link.label}
-                                    </a>
+                                    <a href={link.href}>{link.label}</a>
                                 </li>
                             ))}
                         </ul>
