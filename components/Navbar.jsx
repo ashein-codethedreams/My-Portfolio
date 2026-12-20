@@ -7,6 +7,7 @@ import { useScrollPosition } from '@/hooks/useScrollPosition';
 import { useActiveSection } from '@/hooks/useIntersectionObserver';
 import { useTheme } from '@/hooks/useTheme';
 import { useLanguage } from '@/hooks/useLanguage';
+import Icon from './Icon';
 
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -118,7 +119,7 @@ export default function Navbar() {
                             id="theme-toggle-btn"
                         >
                             <span className={styles.themeToggleIcon}>
-                                <i className={isDark ? 'fas fa-sun' : 'fas fa-moon'}></i>
+                                <Icon name={isDark ? 'sun' : 'moon'} size={18} />
                             </span>
                         </button>
                     )}

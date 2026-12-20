@@ -55,10 +55,6 @@ export default function RootLayout({ children }) {
                         __html: `(function(){try{var t=localStorage.getItem('portfolio-theme');if(!t){t=window.matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var l=localStorage.getItem('portfolio-lang')||'ja';document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;}catch(e){}})();`,
                     }}
                 />
-                <link
-                    rel="stylesheet"
-                    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-                />
             </head>
             <body className={`${inter.variable} ${notoSansJP.variable} ${inter.className}`}>
                 <Providers>{children}</Providers>

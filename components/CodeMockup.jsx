@@ -7,11 +7,12 @@ import { useState } from 'react';
 import styles from './CodeMockup.module.css';
 import { heroData } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
+import Icon from './Icon';
 
 const FILES = [
-    { name: 'Developer.jsx', icon: 'fab fa-react', color: '#61dafb' },
-    { name: 'Skills.css', icon: 'fas fa-hashtag', color: '#e389b9' },
-    { name: 'Experience.json', icon: 'fas fa-braces', color: '#ffd54f' },
+    { name: 'Developer.jsx', icon: 'react', color: '#61dafb' },
+    { name: 'Skills.css', icon: 'hash', color: '#e389b9' },
+    { name: 'Experience.json', icon: 'braces', color: '#ffd54f' },
 ];
 
 export default function CodeMockup() {
@@ -68,11 +69,7 @@ export default function CodeMockup() {
                             aria-selected={activeFile === file.name}
                             aria-controls="code-preview"
                         >
-                            <i
-                                className={file.icon}
-                                style={{ color: file.color }}
-                                aria-hidden="true"
-                            ></i>
+                            <Icon name={file.icon} size={14} style={{ color: file.color }} />
                             <span>{file.name}</span>
                         </button>
                     ))}
@@ -93,11 +90,7 @@ export default function CodeMockup() {
                                     onClick={() => setActiveFile(file.name)}
                                     aria-pressed={activeFile === file.name}
                                 >
-                                    <i
-                                        className={file.icon}
-                                        style={{ color: file.color }}
-                                        aria-hidden="true"
-                                    ></i>
+                                    <Icon name={file.icon} size={14} style={{ color: file.color }} />
                                     <span>{file.name}</span>
                                 </button>
                             </li>
@@ -240,13 +233,13 @@ export default function CodeMockup() {
 
             {/* Orbiting Tech Badges in Background */}
             <div className={`${styles.techBadge} ${styles.badgeReact}`}>
-                <i className="fab fa-react"></i>
+                <Icon name="react" size={20} />
             </div>
             <div className={`${styles.techBadge} ${styles.badgeCss}`}>
-                <i className="fab fa-css3-alt"></i>
+                <Icon name="css3" size={20} />
             </div>
             <div className={`${styles.techBadge} ${styles.badgeJs}`}>
-                <i className="fab fa-js-square"></i>
+                <Icon name="js" size={20} />
             </div>
         </div>
     );

@@ -2,6 +2,7 @@
 
 import styles from './Skills.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
 import { skillCategories } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -20,7 +21,7 @@ export default function Skills() {
                         <article key={category.title} className={styles.skillsCategory}>
                             <div className={styles.categoryHeader}>
                                 <div className={styles.categoryIcon} aria-hidden="true">
-                                    <i className={category.icon}></i>
+                                    <Icon name={category.icon} size={18} />
                                 </div>
                                 <div className={styles.categoryHeading}>
                                     <span className={styles.categoryIndex}>

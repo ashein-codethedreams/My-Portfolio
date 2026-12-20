@@ -28,13 +28,13 @@ export const heroData = {
     },
     image: '/images/hero-illustration.png',
     socials: [
-        { href: 'https://github.com/ashein-codethedreams', icon: 'fab fa-github', label: 'GitHub' },
+        { href: 'https://github.com/ashein-codethedreams', icon: 'github', label: 'GitHub' },
         {
             href: 'https://www.linkedin.com/in/aye-myat-mon-7a9b65214/',
-            icon: 'fab fa-linkedin-in',
+            icon: 'linkedin',
             label: 'LinkedIn',
         },
-        { href: 'mailto:heroglasses155@gmail.com', icon: 'fas fa-envelope', label: 'Email' },
+        { href: 'mailto:heroglasses155@gmail.com', icon: 'mail', label: 'Email' },
     ],
     en: {
         greeting: "Hello, I'm",
@@ -72,13 +72,13 @@ export const aboutData = {
         ],
         expertise: [
             {
-                icon: 'fas fa-rocket',
+                icon: 'rocket',
                 title: 'Performance',
                 description:
                     'Optimized, fast-loading applications with excellent Core Web Vitals scores.',
             },
             {
-                icon: 'fas fa-users',
+                icon: 'users',
                 title: 'Collaboration',
                 description:
                     'Strong communicator who thrives in agile teams and cross-functional projects.',
@@ -92,13 +92,13 @@ export const aboutData = {
         ],
         expertise: [
             {
-                icon: 'fas fa-rocket',
+                icon: 'rocket',
                 title: 'パフォーマンス',
                 description:
                     'Core Web Vitalsに優れた、高速で最適化されたアプリケーションを構築します。',
             },
             {
-                icon: 'fas fa-users',
+                icon: 'users',
                 title: 'チームワーク',
                 description:
                     'アジャイル開発チームや多部署横断プロジェクトで力を発揮するコミュニケーターです。',
@@ -114,7 +114,7 @@ export const skillCategories = {
     },
     en: [
         {
-            icon: 'fas fa-code',
+            icon: 'code',
             title: 'Languages',
             skills: [
                 { name: 'JavaScript', percent: 92 },
@@ -125,7 +125,7 @@ export const skillCategories = {
             ],
         },
         {
-            icon: 'fas fa-layer-group',
+            icon: 'layers',
             title: 'Frameworks & Libraries',
             skills: [
                 { name: 'React', percent: 90 },
@@ -138,7 +138,7 @@ export const skillCategories = {
     ],
     ja: [
         {
-            icon: 'fas fa-code',
+            icon: 'code',
             title: '言語',
             skills: [
                 { name: 'JavaScript', percent: 92 },
@@ -149,7 +149,7 @@ export const skillCategories = {
             ],
         },
         {
-            icon: 'fas fa-layer-group',
+            icon: 'layers',
             title: 'フレームワーク・ライブラリ',
             skills: [
                 { name: 'React', percent: 90 },
@@ -169,7 +169,7 @@ export const certificates = {
     },
     en: [
         {
-            icon: 'fas fa-laptop-code',
+            icon: 'laptop-code',
             title: 'Fundamental Information Technology Engineer (FE)',
             issuer: 'Myanmar Computer Federation (MCF) / ITPEC',
             year: '2026',
@@ -177,7 +177,7 @@ export const certificates = {
                 'National IT engineer standard exam in Asian regions (ITPEC) verifying fundamental knowledge of software engineering, algorithms, and system design.',
         },
         {
-            icon: 'fas fa-language',
+            icon: 'languages',
             title: 'Japanese Language Proficiency Test (JLPT) N3',
             issuer: 'Japan Educational Exchanges and Services / Japan Foundation',
             year: '2024',
@@ -185,7 +185,7 @@ export const certificates = {
                 'Certified capability to understand Japanese used in everyday and workplace contexts.',
         },
         {
-            icon: 'fas fa-globe-asia',
+            icon: 'globe',
             title: 'AOTS Technology Training Certification',
             issuer: 'The Association for Overseas Technical Cooperation (AOTS) Japan',
             year: '2025',
@@ -193,7 +193,7 @@ export const certificates = {
                 'Completed onsite technical training in Miyazaki, Japan, focusing on agile development and system modernization.',
         },
         {
-            icon: 'fas fa-award',
+            icon: 'award',
             title: 'React Developer Certification',
             issuer: 'Digital Base',
             year: '2023',
@@ -201,7 +201,7 @@ export const certificates = {
                 'Awarded upon successful completion of the intensive React development internship program, leading to conversion and promotion to a full-time React Developer role.',
         },
         {
-            icon: 'fas fa-certificate',
+            icon: 'certificate',
             title: 'React - The Complete Guide',
             issuer: 'Udemy',
             year: '2023',
@@ -209,7 +209,7 @@ export const certificates = {
                 'Comprehensive React course including Hooks, Redux, Next.js, and React Router.',
         },
         {
-            icon: 'fas fa-medal',
+            icon: 'medal',
             title: 'Code Yourself! An Introduction to Programming',
             issuer: 'Coursera',
             year: '2020',
@@ -219,7 +219,7 @@ export const certificates = {
     ],
     ja: [
         {
-            icon: 'fas fa-laptop-code',
+            icon: 'laptop-code',
             title: '基本情報技術者試験 (FE)',
             issuer: 'ミャンマーコンピュータフェデレーション (MCF) / ITPEC',
             year: '2026年',
@@ -227,7 +227,7 @@ export const certificates = {
                 'アジア共通統一試験（ITPEC）における、ソフトウェアエンジニアリング、アルゴリズム、システム設計の基礎能力を証明する国家試験。',
         },
         {
-            icon: 'fas fa-language',
+            icon: 'languages',
             title: '日本語能力試験 (JLPT) N3',
             issuer: '国際交流基金 / 日本国際教育支援協会',
             year: '2024年',
@@ -235,7 +235,7 @@ export const certificates = {
                 '日常的な場面およびビジネスの現場で使われる基本的な日本語を理解できることを認定。',
         },
         {
-            icon: 'fas fa-globe-asia',
+            icon: 'globe',
             title: 'AOTS実務技術研修修了証',
             issuer: '一般社団法人海外技術者研修協会 (AOTS)',
             year: '2025年',
@@ -243,7 +243,7 @@ export const certificates = {
                 '日本現地（宮崎県）にてシステムモダナイゼーション・アジャイル開発の実務者研修プログラム修了。',
         },
         {
-            icon: 'fas fa-award',
+            icon: 'award',
             title: 'Reactデベロッパー認定',
             issuer: 'Digital Base',
             year: '2023年',
@@ -251,14 +251,14 @@ export const certificates = {
                 '実践的React開発インターンシッププログラム修了時に授与。この実績評価により、正社員（React開発エンジニア）として登用されました。',
         },
         {
-            icon: 'fas fa-certificate',
+            icon: 'certificate',
             title: 'React - 完全ガイド',
             issuer: 'Udemy',
             year: '2023年',
             description: 'Hooks・Redux・Next.js・React Routerを含む包括的なReactコース修了証。',
         },
         {
-            icon: 'fas fa-medal',
+            icon: 'medal',
             title: 'Code Yourself! プログラミング入門',
             issuer: 'Coursera',
             year: '2020年',
@@ -380,19 +380,19 @@ export const contactData = {
         availableBadge: 'Available for Work',
         details: [
             {
-                icon: 'fas fa-envelope',
+                icon: 'mail',
                 label: 'Email',
                 value: 'heroglasses155@gmail.com',
                 href: 'mailto:heroglasses155@gmail.com',
             },
             {
-                icon: 'fas fa-phone-alt',
+                icon: 'phone',
                 label: 'Phone',
                 value: '+95 9454041324',
                 href: 'tel:+959454041324',
             },
             {
-                icon: 'fas fa-map-marker-alt',
+                icon: 'map-pin',
                 label: 'Location',
                 value: 'Hlaing, Yangon',
                 href: null,
@@ -404,19 +404,19 @@ export const contactData = {
         availableBadge: 'お仕事募集中',
         details: [
             {
-                icon: 'fas fa-envelope',
+                icon: 'mail',
                 label: 'メール',
                 value: 'heroglasses155@gmail.com',
                 href: 'mailto:heroglasses155@gmail.com',
             },
             {
-                icon: 'fas fa-phone-alt',
+                icon: 'phone',
                 label: '電話',
                 value: '+95 9454041324',
                 href: 'tel:+959454041324',
             },
             {
-                icon: 'fas fa-map-marker-alt',
+                icon: 'map-pin',
                 label: '所在地',
                 value: 'ヤンゴン、ミャンマー',
                 href: null,
@@ -428,13 +428,13 @@ export const contactData = {
 export const footerData = {
     brand: 'Portfolio',
     socials: [
-        { href: 'https://github.com/ashein-codethedreams', icon: 'fab fa-github', label: 'GitHub' },
+        { href: 'https://github.com/ashein-codethedreams', icon: 'github', label: 'GitHub' },
         {
             href: 'https://www.linkedin.com/in/aye-myat-mon-7a9b65214/',
-            icon: 'fab fa-linkedin-in',
+            icon: 'linkedin',
             label: 'LinkedIn',
         },
-        { href: 'mailto:heroglasses155@gmail.com', icon: 'fas fa-envelope', label: 'Email' },
+        { href: 'mailto:heroglasses155@gmail.com', icon: 'mail', label: 'Email' },
     ],
     en: {
         tagline: 'Building beautiful web experiences, one pixel at a time.',
@@ -494,7 +494,7 @@ export const projects = {
             tags: ['React', 'Next.js', 'Redux', 'REST API'],
             github: '#',
             live: '#',
-            icon: 'fas fa-graduation-cap',
+            icon: 'graduation-cap',
         },
         {
             title: 'Online Book Shop',
@@ -508,7 +508,7 @@ export const projects = {
             tags: ['React', 'CSS Modules', 'Responsive Layout'],
             github: '#',
             live: '#',
-            icon: 'fas fa-book',
+            icon: 'book',
         },
         {
             title: 'HR Administration System',
@@ -522,7 +522,7 @@ export const projects = {
             tags: ['React', 'Next.js', 'State Management'],
             github: '#',
             live: '#',
-            icon: 'fas fa-users-cog',
+            icon: 'users-cog',
         },
         {
             title: 'E-commerce Admin Portal',
@@ -536,7 +536,7 @@ export const projects = {
             tags: ['Electron.js', 'React', 'Chart.js', 'Excel Export'],
             github: '#',
             live: '#',
-            icon: 'fas fa-store',
+            icon: 'store',
         },
     ],
     ja: [
@@ -552,7 +552,7 @@ export const projects = {
             tags: ['React', 'Next.js', 'Redux', 'REST API'],
             github: '#',
             live: '#',
-            icon: 'fas fa-graduation-cap',
+            icon: 'graduation-cap',
         },
         {
             title: 'オンライン書店',
@@ -566,7 +566,7 @@ export const projects = {
             tags: ['React', 'CSS Modules', 'モバイルレスポンシブ'],
             github: '#',
             live: '#',
-            icon: 'fas fa-book',
+            icon: 'book',
         },
         {
             title: '人事労務管理システム',
@@ -580,7 +580,7 @@ export const projects = {
             tags: ['React', 'Next.js', 'ステート管理'],
             github: '#',
             live: '#',
-            icon: 'fas fa-users-cog',
+            icon: 'users-cog',
         },
         {
             title: 'Eコマースデスクトップ管理ツール',
@@ -594,7 +594,7 @@ export const projects = {
             tags: ['Electron.js', 'React', 'Chart.js', 'Excel出力'],
             github: '#',
             live: '#',
-            icon: 'fas fa-store',
+            icon: 'store',
         },
     ],
 };

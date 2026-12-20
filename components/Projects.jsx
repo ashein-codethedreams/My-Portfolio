@@ -2,19 +2,19 @@
 
 import styles from './Projects.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
+import Reveal from './Reveal';
 import { projects } from '@/data/portfolio';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { useLanguage } from '@/hooks/useLanguage';
 
 function ProjectCard({ project, index, labels }) {
-    const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
     const hasLiveLink = project.live && project.live !== '#';
     const hasGithubLink = project.github && project.github !== '#';
 
     return (
-        <article
-            ref={ref}
-            className={`${styles.projectCard} ${index === 0 ? styles.featuredProject : ''} ${isVisible ? 'reveal revealed' : 'reveal'}`}
+        <Reveal
+            as="article"
+            className={`${styles.projectCard} ${index === 0 ? styles.featuredProject : ''}`}
         >
             <div className={styles.projectHeader}>
                 <div className={styles.projectMeta}>
@@ -22,7 +22,7 @@ function ProjectCard({ project, index, labels }) {
                         {String(index + 1).padStart(2, '0')}
                     </span>
                     <span className={styles.projectIcon} aria-hidden="true">
-                        <i className={project.icon}></i>
+                        <Icon name={project.icon} size={16} />
                     </span>
                     <span className={styles.projectType}>{labels.project}</span>
                 </div>
@@ -36,7 +36,7 @@ function ProjectCard({ project, index, labels }) {
                             aria-label={labels.sourceCode}
                             title={labels.sourceCode}
                         >
-                            <i className="fab fa-github"></i>
+                            <Icon name="github" size={16} />
                         </a>
                     )}
                     {hasLiveLink && (
@@ -48,7 +48,7 @@ function ProjectCard({ project, index, labels }) {
                             aria-label={labels.liveDemo}
                             title={labels.liveDemo}
                         >
-                            <i className="fas fa-external-link-alt"></i>
+                            <Icon name="external-link" size={15} />
                         </a>
                     )}
                 </div>
@@ -74,7 +74,7 @@ function ProjectCard({ project, index, labels }) {
                     </ul>
                 </div>
             </div>
-        </article>
+        </Reveal>
     );
 }
 

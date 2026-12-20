@@ -2,40 +2,36 @@
 
 import styles from './Experience.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
+import Reveal from './Reveal';
 import { experienceData } from '@/data/portfolio';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { useLanguage } from '@/hooks/useLanguage';
 
 function ExperienceCard({ item }) {
-    const [ref, isVisible] = useIntersectionObserver({ threshold: 0.15 });
-
     return (
-        <div
-            ref={ref}
-            className={`${styles.timelineItem} ${isVisible ? 'reveal revealed' : 'reveal'}`}
-        >
+        <Reveal threshold={0.15} className={styles.timelineItem}>
             <div className={styles.timelinePoint}></div>
             <div className={styles.timelineCard}>
                 <div className={styles.timelineCardHeader}>
                     <h3 className={styles.timelineRole}>{item.role}</h3>
                     <span className={styles.timelinePeriod}>
-                        <i className="far fa-clock"></i> {item.period}
+                        <Icon name="clock" size={14} /> {item.period}
                     </span>
                 </div>
                 <h4 className={styles.timelineCompany}>{item.company}</h4>
                 <p className={styles.timelineLocation}>
-                    <i className="fas fa-map-marker-alt"></i> {item.location}
+                    <Icon name="map-pin" size={14} /> {item.location}
                 </p>
                 <p className={styles.timelineDescription}>{item.description}</p>
                 <ul className={styles.timelineHighlights}>
                     {item.highlights.map((highlight, idx) => (
                         <li key={idx}>
-                            <i className="fas fa-check-circle"></i> {highlight}
+                            <Icon name="check-circle" size={15} /> {highlight}
                         </li>
                     ))}
                 </ul>
             </div>
-        </div>
+        </Reveal>
     );
 }
 

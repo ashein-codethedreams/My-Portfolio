@@ -6,6 +6,8 @@ import { heroData } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import CodeMockup from './CodeMockup';
+import Icon from './Icon';
+import SocialLinks from './SocialLinks';
 
 const ROLE_TEXT = {
     en: ['Frontend Software Developer', 'React & Next.js Specialist', 'Bilingual IT Programmer'],
@@ -125,7 +127,7 @@ export default function Hero() {
                             className="btn btn-primary"
                             onClick={(e) => handleSmoothScroll(e, '#contact')}
                         >
-                            <i className="fas fa-paper-plane"></i> {t.cta.contact}
+                            <Icon name="send" size={16} /> {t.cta.contact}
                         </a>
                         <a
                             href={t.cta.cvFile}
@@ -133,23 +135,14 @@ export default function Hero() {
                             target="_blank"
                             rel="noopener noreferrer"
                         >
-                            <i className="far fa-file-alt"></i> {t.cta.cv}
+                            <Icon name="file-text" size={16} /> {t.cta.cv}
                         </a>
                     </div>
-                    <div className={styles.heroSocials}>
-                        {heroData.socials.map((social) => (
-                            <a
-                                key={social.label}
-                                href={social.href}
-                                target={social.href.startsWith('mailto') ? undefined : '_blank'}
-                                rel="noopener"
-                                className={styles.socialLink}
-                                aria-label={social.label}
-                            >
-                                <i className={social.icon}></i>
-                            </a>
-                        ))}
-                    </div>
+                    <SocialLinks
+                        items={heroData.socials}
+                        className={styles.heroSocials}
+                        linkClassName={styles.socialLink}
+                    />
                     <div className={styles.heroMeta}>
                         <span>{lang === 'ja' ? '現在' : 'STATUS'}</span>
                         <strong>
@@ -167,7 +160,7 @@ export default function Hero() {
                     aria-label="Scroll down"
                     onClick={(e) => handleSmoothScroll(e, '#about')}
                 >
-                    <i className="fas fa-chevron-down"></i>
+                    <Icon name="chevron-down" size={18} />
                 </a>
             </div>
         </section>

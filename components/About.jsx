@@ -3,12 +3,12 @@
 import Image from 'next/image';
 import styles from './About.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
+import Reveal from './Reveal';
 import { aboutData, heroData } from '@/data/portfolio';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function About() {
-    const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
     const { lang } = useLanguage();
 
     const t = aboutData[lang] ?? aboutData.en;
@@ -18,7 +18,7 @@ export default function About() {
         <section className="section section-even" id="about">
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
-                <div className={styles.aboutContainer} ref={ref}>
+                <div className={styles.aboutContainer}>
                     {/* Profile Photo Column */}
                     <div className={styles.aboutPhotoColumn}>
                         <div className={styles.profilePhotoOuter}>
@@ -42,7 +42,7 @@ export default function About() {
                             </div>
                             {/* Floating experience tag */}
                             <div className={styles.profileExpTag}>
-                                <i className="fas fa-code"></i>
+                                <Icon name="code" size={18} />
                                 <div>
                                     <span className={styles.profileExpNum}>3+</span>
                                     <span className={styles.profileExpLabel}>
@@ -54,9 +54,7 @@ export default function About() {
                     </div>
 
                     {/* Content Column */}
-                    <div
-                        className={`${styles.aboutContent} ${isVisible ? 'reveal revealed' : 'reveal'}`}
-                    >
+                    <Reveal className={styles.aboutContent}>
                         {t.paragraphs.map((text, i) => (
                             <p
                                 key={i}
@@ -68,14 +66,14 @@ export default function About() {
                             {t.expertise.map((item) => (
                                 <div key={item.title} className={styles.expertiseCard}>
                                     <div className={styles.expertiseIcon}>
-                                        <i className={item.icon}></i>
+                                        <Icon name={item.icon} size={20} />
                                     </div>
                                     <h3>{item.title}</h3>
                                     <p>{item.description}</p>
                                 </div>
                             ))}
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

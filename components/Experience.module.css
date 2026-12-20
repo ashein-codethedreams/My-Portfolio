@@ -116,13 +116,12 @@
 }
 
 .timelinePeriod {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.9rem;
     color: var(--accent-text);
     font-weight: 600;
-}
-
-.timelinePeriod i {
-    margin-right: 4px;
 }
 
 .timelineCompany {
@@ -133,13 +132,12 @@
 }
 
 .timelineLocation {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.9rem;
     color: var(--text-light);
     margin-bottom: 16px;
-}
-
-.timelineLocation i {
-    margin-right: 6px;
 }
 
 .timelineDescription {

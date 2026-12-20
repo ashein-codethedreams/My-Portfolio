@@ -2,6 +2,7 @@
 
 import styles from './BackToTop.module.css';
 import { useScrollPosition } from '@/hooks/useScrollPosition';
+import Icon from './Icon';
 
 export default function BackToTop() {
     const { showBackToTop } = useScrollPosition();
@@ -16,7 +17,7 @@ export default function BackToTop() {
             onClick={scrollToTop}
             aria-label="Back to top"
         >
-            <i className="fas fa-arrow-up"></i>
+            <Icon name="arrow-up" size={18} />
         </button>
     );
 }

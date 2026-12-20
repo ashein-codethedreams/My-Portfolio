@@ -48,13 +48,12 @@
 }
 
 .certificateDate {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
     font-size: 0.8rem;
     color: var(--text-light);
     margin-bottom: 10px;
-}
-
-.certificateDate i {
-    margin-right: 4px;
 }
 
 .certificateDescription {

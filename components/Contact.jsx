@@ -1,12 +1,12 @@
 'use client';
 import styles from './Contact.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
+import Reveal from './Reveal';
 import { contactData } from '@/data/portfolio';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { useLanguage } from '@/hooks/useLanguage';
 
 export default function Contact() {
-    const [infoRef, infoVisible] = useIntersectionObserver({ threshold: 0.1 });
     const { lang } = useLanguage();
 
     const t = contactData[lang] ?? contactData.en;
@@ -17,16 +17,13 @@ export default function Contact() {
             <div className="container">
                 <SectionHeader subtitle={header.subtitle} title={header.title} />
                 <div className={styles.contactContainer}>
-                    <div
-                        ref={infoRef}
-                        className={`${styles.contactInfo} ${infoVisible ? 'reveal revealed' : 'reveal'}`}
-                    >
+                    <Reveal className={styles.contactInfo}>
                         <p className={styles.contactIntro}>{t.intro}</p>
                         <div className={styles.contactDetails}>
                             {t.details.map((item) => (
                                 <div key={item.label} className={styles.contactItem}>
                                     <div className={styles.contactIcon}>
-                                        <i className={item.icon}></i>
+                                        <Icon name={item.icon} size={20} />
                                     </div>
                                     <div>
                                         <h4>{item.label}</h4>
@@ -43,7 +40,7 @@ export default function Contact() {
                             <span className={styles.pulseDot}></span>
                             {t.availableBadge}
                         </div>
-                    </div>
+                    </Reveal>
                 </div>
             </div>
         </section>

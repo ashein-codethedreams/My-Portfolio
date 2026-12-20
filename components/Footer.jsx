@@ -3,6 +3,7 @@
 import styles from './Footer.module.css';
 import { footerData, heroData } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
+import SocialLinks from './SocialLinks';
 
 export default function Footer() {
     const { lang } = useLanguage();
@@ -46,19 +47,11 @@ export default function Footer() {
                     </div>
                     <div className={styles.footerSocial}>
                         <h4>{t.connect}</h4>
-                        <div className={styles.footerSocialLinks}>
-                            {footerData.socials.map((social) => (
-                                <a
-                                    key={social.label}
-                                    href={social.href}
-                                    target={social.href.startsWith('mailto') ? undefined : '_blank'}
-                                    rel="noopener"
-                                    aria-label={social.label}
-                                >
-                                    <i className={social.icon}></i>
-                                </a>
-                            ))}
-                        </div>
+                        <SocialLinks
+                            items={footerData.socials}
+                            className={styles.footerSocialLinks}
+                            iconSize={16}
+                        />
                     </div>
                 </div>
                 <div className={styles.footerBottom}>

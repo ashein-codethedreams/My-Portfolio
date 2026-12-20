@@ -2,13 +2,12 @@
 
 import styles from './Certificates.module.css';
 import SectionHeader from './SectionHeader';
+import Icon from './Icon';
+import Reveal from './Reveal';
 import { certificates } from '@/data/portfolio';
-import { useIntersectionObserver } from '@/hooks/useIntersectionObserver';
 import { useLanguage } from '@/hooks/useLanguage';
 
 function CertificateCard({ cert }) {
-    const [ref, isVisible] = useIntersectionObserver({ threshold: 0.1 });
-
     const handleMouseMove = (e) => {
         const card = e.currentTarget;
         const rect = card.getBoundingClientRect();
@@ -29,24 +28,23 @@ function CertificateCard({ cert }) {
     };
 
     return (
-        <div
-            ref={ref}
-            className={`${styles.certificateCard} ${isVisible ? 'reveal revealed' : 'reveal'}`}
+        <Reveal
+            className={styles.certificateCard}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
         >
             <div className={styles.certificateIcon}>
-                <i className={cert.icon}></i>
+                <Icon name={cert.icon} size={22} />
             </div>
             <div className={styles.certificateContent}>
                 <h3>{cert.title}</h3>
                 <p className={styles.certificateIssuer}>{cert.issuer}</p>
                 <p className={styles.certificateDate}>
-                    <i className="far fa-calendar-alt"></i> {cert.year}
+                    <Icon name="calendar" size={13} /> {cert.year}
                 </p>
                 <p className={styles.certificateDescription}>{cert.description}</p>
             </div>
-        </div>
+        </Reveal>
     );
 }
 
