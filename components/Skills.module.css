@@ -77,35 +77,37 @@
 .skillInfo {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
+    align-items: center;
     gap: 16px;
-    margin-bottom: 9px;
 }
 
 .skillName {
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: 0.92rem;
     color: var(--text-heading);
 }
 
-.skillPercent {
-    color: var(--text-light);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
+.skillMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
-.skillBar {
-    height: 3px;
+.tierSegments {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.tierSegment {
+    width: 14px;
+    height: 4px;
+    border-radius: var(--radius-full);
     background: var(--bg-secondary);
-    border-radius: var(--radius-full);
-    overflow: hidden;
 }
 
-.skillFill {
-    height: 100%;
+.tierSegmentFilled {
     background: var(--primary-start);
-    border-radius: var(--radius-full);
-    transition: width var(--transition-slow);
 }
 
 @media (max-width: 768px) {

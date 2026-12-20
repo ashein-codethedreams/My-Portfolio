@@ -4,6 +4,7 @@ import styles from './Projects.module.css';
 import SectionHeader from './SectionHeader';
 import Icon from './Icon';
 import Reveal from './Reveal';
+import Badge from './Badge';
 import { projects } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -50,6 +51,11 @@ function ProjectCard({ project, index, labels }) {
                         >
                             <Icon name="external-link" size={15} />
                         </a>
+                    )}
+                    {!hasGithubLink && !hasLiveLink && (
+                        <Badge icon="lock" variant="subtle">
+                            {labels.privateBadge}
+                        </Badge>
                     )}
                 </div>
             </div>

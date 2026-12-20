@@ -112,27 +112,31 @@ export const skillCategories = {
         en: { subtitle: 'What I Work With', title: 'Skills & Expertise' },
         ja: { subtitle: '使用技術', title: 'スキル・専門技術' },
     },
+    tiers: {
+        en: { core: 'Core Stack', production: 'Production', familiar: 'Familiar' },
+        ja: { core: '主要スキル', production: '実務経験', familiar: '基礎・学習中' },
+    },
     en: [
         {
             icon: 'code',
             title: 'Languages',
             skills: [
-                { name: 'JavaScript', percent: 92 },
-                { name: 'TypeScript', percent: 70 },
-                { name: 'HTML5', percent: 95 },
-                { name: 'Java', percent: 90 },
-                { name: 'Python', percent: 70 },
+                { name: 'JavaScript', tier: 'core' },
+                { name: 'HTML5 / CSS3', tier: 'core' },
+                { name: 'TypeScript', tier: 'production' },
+                { name: 'Java', tier: 'production' },
+                { name: 'Python', tier: 'familiar' },
             ],
         },
         {
             icon: 'layers',
             title: 'Frameworks & Libraries',
             skills: [
-                { name: 'React', percent: 90 },
-                { name: 'Next.js', percent: 85 },
-                { name: 'Vue.js', percent: 75 },
-                { name: 'Tailwind CSS', percent: 88 },
-                { name: 'Redux', percent: 82 },
+                { name: 'React', tier: 'core' },
+                { name: 'Next.js', tier: 'core' },
+                { name: 'Tailwind CSS', tier: 'production' },
+                { name: 'Redux', tier: 'production' },
+                { name: 'Vue.js', tier: 'familiar' },
             ],
         },
     ],
@@ -141,22 +145,22 @@ export const skillCategories = {
             icon: 'code',
             title: '言語',
             skills: [
-                { name: 'JavaScript', percent: 92 },
-                { name: 'TypeScript', percent: 70 },
-                { name: 'HTML5', percent: 95 },
-                { name: 'Java', percent: 90 },
-                { name: 'Python', percent: 70 },
+                { name: 'JavaScript', tier: 'core' },
+                { name: 'HTML5 / CSS3', tier: 'core' },
+                { name: 'TypeScript', tier: 'production' },
+                { name: 'Java', tier: 'production' },
+                { name: 'Python', tier: 'familiar' },
             ],
         },
         {
             icon: 'layers',
             title: 'フレームワーク・ライブラリ',
             skills: [
-                { name: 'React', percent: 90 },
-                { name: 'Next.js', percent: 85 },
-                { name: 'Vue.js', percent: 75 },
-                { name: 'Tailwind CSS', percent: 88 },
-                { name: 'Redux', percent: 82 },
+                { name: 'React', tier: 'core' },
+                { name: 'Next.js', tier: 'core' },
+                { name: 'Tailwind CSS', tier: 'production' },
+                { name: 'Redux', tier: 'production' },
+                { name: 'Vue.js', tier: 'familiar' },
             ],
         },
     ],
@@ -378,6 +382,8 @@ export const contactData = {
     en: {
         intro: "I'm always open to discussing new opportunities, creative ideas, or just having a friendly chat.",
         availableBadge: 'Available for Work',
+        copyEmail: 'Copy',
+        copiedEmail: 'Copied',
         details: [
             {
                 icon: 'mail',
@@ -402,6 +408,8 @@ export const contactData = {
     ja: {
         intro: '新しい機会やクリエイティブなアイデアについて、お気軽にご連絡ください。',
         availableBadge: 'お仕事募集中',
+        copyEmail: 'コピー',
+        copiedEmail: 'コピー済',
         details: [
             {
                 icon: 'mail',
@@ -473,12 +481,14 @@ export const projects = {
             highlights: 'What I built',
             sourceCode: 'View source code',
             liveDemo: 'View live project',
+            privateBadge: 'Client / Private',
         },
         ja: {
             project: '制作実績',
             highlights: '主な開発内容',
             sourceCode: 'ソースコードを見る',
             liveDemo: 'プロジェクトを見る',
+            privateBadge: '非公開 / 業務案件',
         },
     },
     en: [

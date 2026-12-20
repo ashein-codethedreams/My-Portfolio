@@ -54,6 +54,44 @@
     color: var(--accent-text);
 }
 
+.contactItemBody {
+    min-width: 0;
+}
+
+.contactValueRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.copyButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 3px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-secondary);
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 0.74rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.copyButton:hover {
+    border-color: var(--primary-start);
+    color: var(--text-heading);
+}
+
+.copied {
+    background: var(--primary-start);
+    border-color: var(--primary-start);
+    color: var(--bg-dark);
+}
+
 .availableBadge {
     display: inline-flex;
     align-items: center;

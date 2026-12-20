@@ -3,14 +3,28 @@
 import styles from './Skills.module.css';
 import SectionHeader from './SectionHeader';
 import Icon from './Icon';
+import Badge from './Badge';
 import { skillCategories } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
+
+const TIER_LEVEL = {
+    core: 3,
+    production: 2,
+    familiar: 1,
+};
+
+const TIER_VARIANT = {
+    core: 'accent',
+    production: 'subtle',
+    familiar: 'muted',
+};
 
 export default function Skills() {
     const { lang } = useLanguage();
 
     const categories = skillCategories[lang] ?? skillCategories.en;
     const header = skillCategories.sectionHeader[lang] ?? skillCategories.sectionHeader.en;
+    const tiers = skillCategories.tiers[lang] ?? skillCategories.tiers.en;
 
     return (
         <section className="section section-even" id="skills">
@@ -34,29 +48,35 @@ export default function Skills() {
                                 </span>
                             </div>
                             <div className={styles.skillItems}>
-                                {category.skills.map((skill) => (
-                                    <div key={skill.name} className={styles.skillItem}>
-                                        <div className={styles.skillInfo}>
-                                            <span className={styles.skillName}>{skill.name}</span>
-                                            <span className={styles.skillPercent}>
-                                                {skill.percent}%
-                                            </span>
+                                {category.skills.map((skill) => {
+                                    const level = TIER_LEVEL[skill.tier] ?? 1;
+                                    const tierLabel = tiers[skill.tier] ?? skill.tier;
+                                    return (
+                                        <div key={skill.name} className={styles.skillItem}>
+                                            <div className={styles.skillInfo}>
+                                                <span className={styles.skillName}>
+                                                    {skill.name}
+                                                </span>
+                                                <div className={styles.skillMeta}>
+                                                    <Badge variant={TIER_VARIANT[skill.tier]}>
+                                                        {tierLabel}
+                                                    </Badge>
+                                                    <div
+                                                        className={styles.tierSegments}
+                                                        aria-hidden="true"
+                                                    >
+                                                        {[1, 2, 3].map((step) => (
+                                                            <span
+                                                                key={step}
+                                                                className={`${styles.tierSegment} ${step <= level ? styles.tierSegmentFilled : ''}`}
+                                                            />
+                                                        ))}
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
-                                        <div
-                                            className={styles.skillBar}
-                                            role="progressbar"
-                                            aria-label={`${skill.name} proficiency`}
-                                            aria-valuemin="0"
-                                            aria-valuemax="100"
-                                            aria-valuenow={skill.percent}
-                                        >
-                                            <div
-                                                className={styles.skillFill}
-                                                style={{ width: `${skill.percent}%` }}
-                                            />
-                                        </div>
-                                    </div>
-                                ))}
+                                    );
+                                })}
                             </div>
                         </article>
                     ))}
