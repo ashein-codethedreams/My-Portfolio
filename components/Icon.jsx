@@ -183,6 +183,12 @@ const ICON_PATHS = {
             <path d="M10 9v6a2 2 0 0 1-2 2H7M17 11a2 2 0 0 0-2-2h-1a1.5 1.5 0 0 0 0 3h1a1.5 1.5 0 0 1 0 3h-1a2 2 0 0 1-2-2" />
         </>
     ),
+    'calendar-check': (
+        <>
+            <rect width="18" height="18" x="3" y="4" rx="2" />
+            <path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4" />
+        </>
+    ),
     copy: (
         <>
             <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />

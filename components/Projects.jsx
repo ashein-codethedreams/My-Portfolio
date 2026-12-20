@@ -11,6 +11,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 function ProjectCard({ project, index, labels }) {
     const hasLiveLink = project.live && project.live !== '#';
     const hasGithubLink = project.github && project.github !== '#';
+    const isInProgress = project.status === 'in-progress';
 
     return (
         <Reveal
@@ -28,6 +29,7 @@ function ProjectCard({ project, index, labels }) {
                     <span className={styles.projectType}>{labels.project}</span>
                 </div>
                 <div className={styles.projectActions}>
+                    {isInProgress && <Badge variant="accent">{labels.inProgress}</Badge>}
                     {hasGithubLink && (
                         <a
                             href={project.github}
@@ -52,7 +54,7 @@ function ProjectCard({ project, index, labels }) {
                             <Icon name="external-link" size={15} />
                         </a>
                     )}
-                    {!hasGithubLink && !hasLiveLink && (
+                    {!hasGithubLink && !hasLiveLink && !isInProgress && (
                         <Badge icon="lock" variant="subtle">
                             {labels.privateBadge}
                         </Badge>

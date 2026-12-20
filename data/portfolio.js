@@ -489,6 +489,7 @@ export const projects = {
             sourceCode: 'View source code',
             liveDemo: 'View live project',
             privateBadge: 'Client / Private',
+            inProgress: 'In Development',
         },
         ja: {
             project: '制作実績',
@@ -496,9 +497,33 @@ export const projects = {
             sourceCode: 'ソースコードを見る',
             liveDemo: 'プロジェクトを見る',
             privateBadge: '非公開 / 業務案件',
+            inProgress: '開発中',
         },
     },
     en: [
+        {
+            title: 'Dental Clinic Booking & Admin Platform',
+            description:
+                'A dual-app dental clinic platform combining a patient-facing appointment booking web app (Next.js + TypeScript) and a staff administration portal (React + Vite + Ant Design), backed by a live REST API.',
+            highlights: [
+                'Patient booking flow with TanStack Query, Zustand, and FCM push alerts',
+                'Staff admin portal with role-based auth and appointment management',
+                'Integrated with a live Dental Management REST API',
+            ],
+            tags: [
+                'Next.js',
+                'TypeScript',
+                'React Query',
+                'Zustand',
+                'Ant Design',
+                'Tailwind CSS',
+                'Firebase FCM',
+            ],
+            github: '#',
+            live: '#',
+            status: 'in-progress',
+            icon: 'calendar-check',
+        },
         {
             title: 'Learning Management System (LMS)',
             description:
@@ -557,6 +582,29 @@ export const projects = {
         },
     ],
     ja: [
+        {
+            title: '歯科クリニック予約・管理プラットフォーム',
+            description:
+                '患者向けの予約Webアプリ（Next.js・TypeScript）とスタッフ向け管理ポータル（React・Vite・Ant Design）で構成される歯科クリニック向けシステム。本番REST APIと連携して開発中。',
+            highlights: [
+                'TanStack Query・Zustand・FCMプッシュ通知による患者向け予約・通知機能',
+                'スタッフ認証および予約・診療管理を行う管理ポータル',
+                '歯科管理REST APIとのフロントエンド統合',
+            ],
+            tags: [
+                'Next.js',
+                'TypeScript',
+                'React Query',
+                'Zustand',
+                'Ant Design',
+                'Tailwind CSS',
+                'Firebase FCM',
+            ],
+            github: '#',
+            live: '#',
+            status: 'in-progress',
+            icon: 'calendar-check',
+        },
         {
             title: '学習管理システム (LMS)',
             description:
