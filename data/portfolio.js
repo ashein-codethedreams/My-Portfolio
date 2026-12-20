@@ -467,11 +467,30 @@ export const projects = {
         en: { subtitle: 'My Works', title: 'Featured Projects' },
         ja: { subtitle: '制作実績', title: '主要開発実績' },
     },
+    labels: {
+        en: {
+            project: 'Selected work',
+            highlights: 'What I built',
+            sourceCode: 'View source code',
+            liveDemo: 'View live project',
+        },
+        ja: {
+            project: '制作実績',
+            highlights: '主な開発内容',
+            sourceCode: 'ソースコードを見る',
+            liveDemo: 'プロジェクトを見る',
+        },
+    },
     en: [
         {
             title: 'Learning Management System (LMS)',
             description:
                 'A comprehensive platform for course, user, and content management, featuring a dedicated admin portal, automated exam evaluation, and dynamic certification issuance.',
+            highlights: [
+                'Course, user, and content management',
+                'Automated exam evaluation',
+                'Dynamic PDF certificate generation',
+            ],
             tags: ['React', 'Next.js', 'Redux', 'REST API'],
             github: '#',
             live: '#',
@@ -481,6 +500,11 @@ export const projects = {
             title: 'Online Book Shop',
             description:
                 'A fully responsive online bookstore with an interactive catalog, search system, shopping cart manager, and integrated order handling.',
+            highlights: [
+                'Interactive book catalog and search',
+                'Shopping cart and checkout flow',
+                'Responsive layouts across devices',
+            ],
             tags: ['React', 'CSS Modules', 'Responsive Layout'],
             github: '#',
             live: '#',
@@ -490,6 +514,11 @@ export const projects = {
             title: 'HR Administration System',
             description:
                 'Internal enterprise portal for employee and department organization, automated payroll calculation, and interactive event calendar module.',
+            highlights: [
+                'Employee and department management',
+                'Automated payroll calculations',
+                'Interactive events calendar',
+            ],
             tags: ['React', 'Next.js', 'State Management'],
             github: '#',
             live: '#',
@@ -499,6 +528,11 @@ export const projects = {
             title: 'E-commerce Admin Portal',
             description:
                 'A packaged cross-platform desktop management application featuring bulk processing tools, analytical charts, and automated Excel reporting systems.',
+            highlights: [
+                'Cross-platform desktop app with Electron',
+                'Interactive sales charts',
+                'Excel-based reporting',
+            ],
             tags: ['Electron.js', 'React', 'Chart.js', 'Excel Export'],
             github: '#',
             live: '#',
@@ -510,6 +544,11 @@ export const projects = {
             title: '学習管理システム (LMS)',
             description:
                 'コース・ユーザー・教材コンテンツ管理を統合した学習プラットフォーム。専用管理者ポータル、テストの自動評価システム、証明書の動的PDF生成機能を実装。',
+            highlights: [
+                'コース・ユーザー・教材コンテンツ管理',
+                'テストの自動評価',
+                'PDF修了証書の動的生成',
+            ],
             tags: ['React', 'Next.js', 'Redux', 'REST API'],
             github: '#',
             live: '#',
@@ -519,6 +558,11 @@ export const projects = {
             title: 'オンライン書店',
             description:
                 'インタラクティブな書籍検索、カート管理、注文処理フローを実装した、完全モバイルレスポンシブ対応のオンライン書店ECサイト。',
+            highlights: [
+                'インタラクティブな書籍カタログと検索',
+                'ショッピングカートと購入フロー',
+                '各デバイスに対応したレスポンシブデザイン',
+            ],
             tags: ['React', 'CSS Modules', 'モバイルレスポンシブ'],
             github: '#',
             live: '#',
@@ -528,6 +572,11 @@ export const projects = {
             title: '人事労務管理システム',
             description:
                 '社員・部署等の組織データ管理、月次給与計算の自動化、社内アナウンス・カレンダー表示を統合した社内向け管理ポータルサイト。',
+            highlights: [
+                '社員・部署の管理',
+                '給与計算の自動化',
+                'インタラクティブな社内カレンダー',
+            ],
             tags: ['React', 'Next.js', 'ステート管理'],
             github: '#',
             live: '#',
@@ -537,6 +586,11 @@ export const projects = {
             title: 'Eコマースデスクトップ管理ツール',
             description:
                 'Electronを用いてデスクトップアプリ化された店舗用管理ポータル。大量データの一括バッチ処理、売上チャート、Excel出力によるレポート機能を搭載。',
+            highlights: [
+                'Electronによるクロスプラットフォームアプリ',
+                'インタラクティブな売上チャート',
+                'Excelレポートの出力',
+            ],
             tags: ['Electron.js', 'React', 'Chart.js', 'Excel出力'],
             github: '#',
             live: '#',

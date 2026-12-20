@@ -1,125 +1,207 @@
 .projectsGrid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .projectCard {
-    background: var(--bg-card);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 22px;
+    min-width: 0;
+    padding: 28px;
+    background: var(--bg-primary);
     border-radius: var(--radius-lg);
-    padding: 32px;
-    box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-subtle);
     transition:
-        all var(--transition-base),
+        transform var(--transition-base),
+        box-shadow var(--transition-base),
+        border-color var(--transition-theme),
         background var(--transition-theme);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
 }
 
 .projectCard:hover {
-    transform: translateY(-6px);
+    transform: translateY(-4px);
     box-shadow: var(--shadow-md);
     border-color: var(--primary-start);
+}
+
+.featuredProject {
+    grid-column: 1 / -1;
 }
 
 .projectHeader {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    gap: 16px;
+}
+
+.projectMeta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.projectNumber {
+    color: var(--primary-start);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
 .projectIcon {
-    width: 56px;
-    height: 56px;
-    border-radius: var(--radius-md);
-    background: rgba(108, 99, 255, 0.08);
-    color: var(--primary-start);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.5rem;
-    transition: all var(--transition-base);
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-heading);
+    font-size: 0.9rem;
 }
 
-.projectCard:hover .projectIcon {
-    background: var(--primary-gradient);
-    color: var(--text-white);
-    transform: scale(1.05);
-    box-shadow: var(--shadow-glow);
+.projectType {
+    overflow: hidden;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .projectActions {
     display: flex;
-    gap: 10px;
+    flex: 0 0 auto;
+    gap: 8px;
 }
 
 .projectLink {
-    width: 36px;
-    height: 36px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
     border-radius: var(--radius-sm);
-    background: var(--bg-secondary);
+    background: transparent;
     border: 1px solid var(--border-color);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     color: var(--text-heading);
-    font-size: 0.95rem;
+    font-size: 0.85rem;
     transition: all var(--transition-base);
 }
 
 .projectLink:hover {
-    background: var(--primary-gradient);
-    color: var(--text-white);
-    border-color: transparent;
-    box-shadow: var(--shadow-glow);
+    background: var(--primary-start);
+    color: var(--bg-dark);
+    border-color: var(--primary-start);
+}
+
+.projectBody {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.9fr);
+    align-items: start;
+    gap: 36px;
 }
 
 .projectInfo {
-    flex-grow: 1;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .projectTitle {
-    font-size: 1.25rem;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     color: var(--text-heading);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    letter-spacing: -0.04em;
 }
 
 .projectDescription {
-    font-size: 0.95rem;
+    margin-bottom: 20px;
     color: var(--text-body);
-    margin-bottom: 24px;
-    line-height: 1.7;
-    flex-grow: 1;
+    font-size: 0.9rem;
+    line-height: 1.75;
 }
 
 .projectTags {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-top: auto;
+    gap: 7px;
 }
 
 .tag {
-    padding: 4px 12px;
-    border-radius: var(--radius-full);
-    background: rgba(108, 99, 255, 0.08);
-    color: var(--primary-start);
-    font-size: 0.8rem;
+    padding: 4px 9px;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    color: var(--text-body);
+    font-size: 0.7rem;
     font-weight: 600;
+}
+
+.projectHighlights {
+    padding: 2px 0 2px 20px;
+    border-left: 1px solid var(--border-color);
+}
+
+.highlightsLabel {
+    margin-bottom: 12px;
+    color: var(--text-light);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.highlightsList {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+}
+
+.highlightsList li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--text-heading);
+    font-size: 0.82rem;
+    line-height: 1.55;
+}
+
+.highlightsList li::before {
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--primary-start);
+    content: '';
 }
 
 @media (max-width: 768px) {
     .projectsGrid {
         grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .featuredProject {
+        grid-column: auto;
+    }
+
+    .projectBody {
+        grid-template-columns: 1fr;
         gap: 20px;
     }
 
+    .projectHighlights {
+        padding: 16px 0 0;
+        border-top: 1px solid var(--border-color);
+        border-left: 0;
+    }
+
     .projectCard {
-        padding: 24px;
+        padding: 22px;
     }
 }
