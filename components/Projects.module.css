@@ -1,3 +1,92 @@
+.controlsBar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.filterGroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filterChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border-radius: 2px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filterChip:hover {
+    border-color: var(--primary-start);
+    color: var(--text-heading);
+}
+
+.filterChipActive {
+    background: var(--primary-start);
+    border-color: var(--primary-start);
+    color: var(--bg-dark);
+}
+
+.filterChipActive:hover {
+    color: var(--bg-dark);
+}
+
+.filterCount {
+    font-size: 0.7rem;
+    opacity: 0.75;
+    font-variant-numeric: tabular-nums;
+}
+
+.viewToggle {
+    display: inline-flex;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    background: var(--bg-secondary);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.viewButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--text-body);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.viewButton:hover {
+    color: var(--text-heading);
+}
+
+.viewButtonActive {
+    background: var(--text-heading);
+    color: var(--bg-primary);
+}
+
+.viewButtonActive:hover {
+    color: var(--bg-primary);
+}
+
 .projectsGrid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -113,10 +202,27 @@
 }
 
 .projectTitle {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     color: var(--text-heading);
     font-size: clamp(1.2rem, 2vw, 1.6rem);
     letter-spacing: -0.04em;
+}
+
+.projectDetailsRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.detailChip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-light);
+    font-size: 0.74rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
 .projectDescription {
@@ -180,6 +286,124 @@
     content: '';
 }
 
+/* Career Sheet Table View */
+.tableWrapper {
+    overflow-x: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+}
+
+.careerTable {
+    width: 100%;
+    min-width: 820px;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+}
+
+.careerTable thead {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.careerTable th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-body);
+    white-space: nowrap;
+}
+
+.careerTable td {
+    padding: 18px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-body);
+}
+
+.careerTable tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.careerTable tbody tr:hover {
+    background: rgba(157, 202, 120, 0.06);
+}
+
+.cellPeriod {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.periodText {
+    display: block;
+    font-weight: 600;
+    color: var(--text-heading);
+    font-size: 0.8rem;
+}
+
+.durationText {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.72rem;
+    color: var(--text-light);
+}
+
+.cellProject {
+    min-width: 260px;
+}
+
+.tableProjectTitleRow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+    color: var(--text-heading);
+}
+
+.tableProjectNumber {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.tableProjectDesc {
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--text-body);
+}
+
+.cellTeam {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--text-heading);
+    font-variant-numeric: tabular-nums;
+}
+
+.cellPhases,
+.cellStack {
+    min-width: 160px;
+}
+
+.tableChipList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.phaseChip {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: rgba(157, 202, 120, 0.14);
+    color: var(--accent-text);
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
 @media (max-width: 1024px) {
     .projectBody {
         grid-template-columns: 1fr;
@@ -194,6 +418,14 @@
 }
 
 @media (max-width: 768px) {
+    .controlsBar {
+        align-items: stretch;
+    }
+
+    .viewToggle {
+        align-self: flex-start;
+    }
+
     .projectsGrid {
         grid-template-columns: 1fr;
         gap: 16px;
