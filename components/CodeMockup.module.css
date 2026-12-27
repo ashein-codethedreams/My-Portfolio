@@ -301,10 +301,6 @@
 .attr {
     color: #ffcb6b;
 }
-.comment {
-    color: #676e95;
-    font-style: italic;
-}
 .literal {
     color: #f78c6c;
 }
@@ -326,9 +322,6 @@
 }
 [data-theme='light'] .attr {
     color: #986801;
-}
-[data-theme='light'] .comment {
-    color: #a0a1a7;
 }
 [data-theme='light'] .literal {
     color: #b76b00;

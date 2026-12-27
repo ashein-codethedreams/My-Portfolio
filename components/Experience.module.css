@@ -163,7 +163,6 @@
     line-height: 1.6;
 }
 
-.timelineHighlights i,
 .timelineHighlights svg {
     color: var(--accent-text);
     font-size: 0.85rem;
