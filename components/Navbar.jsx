@@ -12,7 +12,7 @@ import Icon from './Icon';
 export default function Navbar() {
     const [menuOpen, setMenuOpen] = useState(false);
     const hamburgerRef = useRef(null);
-    const { scrolled } = useScrollPosition();
+    const { scrolled, progress } = useScrollPosition();
     const { theme, toggleTheme, mounted: themeMounted } = useTheme();
     const { lang, toggleLang, mounted: langMounted } = useLanguage();
 
@@ -149,6 +149,11 @@ export default function Navbar() {
                     </button>
                 </div>
             </div>
+            <div
+                className={styles.scrollProgress}
+                style={{ transform: `scaleX(${progress})` }}
+                aria-hidden="true"
+            />
         </nav>
     );
 }

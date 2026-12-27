@@ -10,13 +10,13 @@ import { useLanguage } from '@/hooks/useLanguage';
 import Icon from './Icon';
 
 const FILES = [
-    { name: 'Developer.jsx', icon: 'react', color: '#61dafb', lineCount: 15 },
+    { name: 'Profile.jsx', icon: 'react', color: '#61dafb', lineCount: 15 },
     { name: 'Skills.css', icon: 'hash', color: '#e389b9', lineCount: 12 },
-    { name: 'Experience.json', icon: 'braces', color: '#ffd54f', lineCount: 9 },
+    { name: 'Career.json', icon: 'braces', color: '#ffd54f', lineCount: 9 },
 ];
 
 export default function CodeMockup() {
-    const [activeFile, setActiveFile] = useState('Developer.jsx');
+    const [activeFile, setActiveFile] = useState('Profile.jsx');
     const { lang } = useLanguage();
     const name = heroData.name[lang] ?? heroData.name.en;
     const currentFile = FILES.find((file) => file.name === activeFile) ?? FILES[0];
@@ -113,12 +113,13 @@ export default function CodeMockup() {
                         </div>
 
                         <div
+                            key={activeFile}
                             id="code-preview"
                             className={styles.codeViewport}
                             role="tabpanel"
                             aria-labelledby={`tab-${activeFile}`}
                         >
-                            {activeFile === 'Developer.jsx' && (
+                            {activeFile === 'Profile.jsx' && (
                                 <pre className={styles.codeContent}>
                                     <code>
                                         <span className={styles.keyword}>import</span>{' '}
@@ -211,7 +212,7 @@ export default function CodeMockup() {
                                     </code>
                                 </pre>
                             )}
-                            {activeFile === 'Experience.json' && (
+                            {activeFile === 'Career.json' && (
                                 <pre className={styles.codeContent}>
                                     <code>
                                         &#123;{'\n'}

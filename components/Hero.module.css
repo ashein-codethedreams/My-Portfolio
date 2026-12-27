@@ -60,7 +60,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: clamp(40px, 6vw, 96px);
     align-items: center;
-    padding: 72px 24px 88px;
+    padding: 40px 24px 64px;
 }
 
 .heroContent {
@@ -77,7 +77,7 @@
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.16em;
-    margin-bottom: 34px;
+    margin-bottom: 20px;
 }
 
 .heroEyebrow span {
@@ -99,7 +99,7 @@
 }
 
 .heroName {
-    font-size: clamp(3.4rem, 7vw, 6.8rem);
+    font-size: clamp(3rem, 6.2vw, 5.6rem);
     font-weight: 800;
     color: var(--text-heading);
     margin-bottom: 8px;
@@ -111,7 +111,7 @@
     font-size: 1.35rem;
     font-weight: 600;
     color: var(--text-heading);
-    margin: 18px 0 24px;
+    margin: 14px 0 18px;
     letter-spacing: -0.02em;
     min-height: 1.9em;
     display: flex;
@@ -145,14 +145,14 @@
     font-size: 1.05rem;
     color: var(--text-body);
     max-width: 560px;
-    margin-bottom: 36px;
+    margin-bottom: 26px;
     line-height: 1.8;
 }
 
 .heroCta {
     display: flex;
     gap: 16px;
-    margin-bottom: 32px;
+    margin-bottom: 24px;
     flex-wrap: wrap;
 }
 
@@ -165,8 +165,8 @@
     display: flex;
     gap: 12px;
     align-items: baseline;
-    margin-top: 30px;
-    padding-top: 18px;
+    margin-top: 22px;
+    padding-top: 16px;
     border-top: 1px solid var(--border-color);
     color: var(--text-light);
     font-size: 0.7rem;
@@ -214,7 +214,7 @@
 
 .heroScrollIndicator {
     position: absolute;
-    bottom: 30px;
+    bottom: 18px;
     left: 50%;
     transform: translateX(-50%);
     animation: bounce 2s infinite;

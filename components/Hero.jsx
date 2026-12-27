@@ -107,8 +107,11 @@ export default function Hero() {
                     </p>
                     <h1 className={styles.heroName}>{heroData.name[lang] ?? heroData.name.en}</h1>
                     <p className={styles.heroTitle}>
-                        <span className={styles.typingText}>{displayedRole}</span>
-                        <span className={styles.mobileTitle}>
+                        <span className="sr-only">{roles[0]}</span>
+                        <span className={styles.typingText} aria-hidden="true">
+                            {displayedRole}
+                        </span>
+                        <span className={styles.mobileTitle} aria-hidden="true">
                             {lang === 'ja'
                                 ? 'フロントエンドエンジニア'
                                 : 'Frontend Software Developer'}

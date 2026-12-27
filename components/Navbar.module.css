@@ -21,6 +21,18 @@
     box-shadow: var(--shadow-sm);
 }
 
+.scrollProgress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 2px;
+    background: var(--primary-start);
+    transform-origin: left center;
+    pointer-events: none;
+    will-change: transform;
+}
+
 .navContainer {
     display: flex;
     align-items: center;
