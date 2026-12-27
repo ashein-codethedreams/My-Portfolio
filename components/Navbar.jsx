@@ -84,44 +84,54 @@ export default function Navbar() {
 
                 <div className={styles.navActions}>
                     {/* Language toggle pill */}
-                    {langMounted && (
-                        <div
-                            className={styles.langToggle}
-                            role="group"
-                            aria-label="Switch language"
+                    <div
+                        className={`${styles.langToggle} ${!langMounted ? styles.togglePlaceholder : ''}`}
+                        role={langMounted ? 'group' : undefined}
+                        aria-label={langMounted ? 'Switch language' : undefined}
+                        aria-hidden={!langMounted ? true : undefined}
+                    >
+                        <button
+                            type="button"
+                            className={`${styles.langSegment} ${langMounted && !isJa ? styles.active : ''}`}
+                            onClick={() => isJa && toggleLang()}
+                            aria-pressed={langMounted ? !isJa : undefined}
+                            tabIndex={langMounted ? undefined : -1}
+                            id="lang-en-btn"
                         >
-                            <button
-                                className={`${styles.langSegment} ${!isJa ? styles.active : ''}`}
-                                onClick={() => isJa && toggleLang()}
-                                aria-pressed={!isJa}
-                                id="lang-en-btn"
-                            >
-                                EN
-                            </button>
-                            <button
-                                className={`${styles.langSegment} ${isJa ? styles.active : ''}`}
-                                onClick={() => !isJa && toggleLang()}
-                                aria-pressed={isJa}
-                                id="lang-ja-btn"
-                            >
-                                JP
-                            </button>
-                        </div>
-                    )}
+                            EN
+                        </button>
+                        <button
+                            type="button"
+                            className={`${styles.langSegment} ${langMounted && isJa ? styles.active : ''}`}
+                            onClick={() => !isJa && toggleLang()}
+                            aria-pressed={langMounted ? isJa : undefined}
+                            tabIndex={langMounted ? undefined : -1}
+                            id="lang-ja-btn"
+                        >
+                            JP
+                        </button>
+                    </div>
 
                     {/* Dark / light mode toggle */}
-                    {themeMounted && (
-                        <button
-                            className={styles.themeToggle}
-                            onClick={toggleTheme}
-                            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-                            id="theme-toggle-btn"
-                        >
-                            <span className={styles.themeToggleIcon}>
-                                <Icon name={isDark ? 'sun' : 'moon'} size={18} />
-                            </span>
-                        </button>
-                    )}
+                    <button
+                        type="button"
+                        className={`${styles.themeToggle} ${!themeMounted ? styles.togglePlaceholder : ''}`}
+                        onClick={toggleTheme}
+                        aria-label={
+                            themeMounted
+                                ? isDark
+                                    ? 'Switch to light mode'
+                                    : 'Switch to dark mode'
+                                : undefined
+                        }
+                        aria-hidden={!themeMounted ? true : undefined}
+                        tabIndex={themeMounted ? undefined : -1}
+                        id="theme-toggle-btn"
+                    >
+                        <span className={styles.themeToggleIcon}>
+                            <Icon name={themeMounted && isDark ? 'sun' : 'moon'} size={18} />
+                        </span>
+                    </button>
 
                     {/* Hamburger */}
                     <button

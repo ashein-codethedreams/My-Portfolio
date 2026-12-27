@@ -180,16 +180,7 @@
     content: '';
 }
 
-@media (max-width: 768px) {
-    .projectsGrid {
-        grid-template-columns: 1fr;
-        gap: 16px;
-    }
-
-    .featuredProject {
-        grid-column: auto;
-    }
-
+@media (max-width: 1024px) {
     .projectBody {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -199,6 +190,17 @@
         padding: 16px 0 0;
         border-top: 1px solid var(--border-color);
         border-left: 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .projectsGrid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .featuredProject {
+        grid-column: auto;
     }
 
     .projectCard {

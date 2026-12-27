@@ -6,7 +6,7 @@
     height: 48px;
     border-radius: 50%;
     background: var(--primary-gradient);
-    color: var(--text-white);
+    color: var(--bg-dark);
     border: none;
     cursor: pointer;
     display: flex;
@@ -29,5 +29,5 @@
 
 .backToTop:hover {
     transform: translateY(-4px);
-    box-shadow: 0 6px 35px rgba(108, 99, 255, 0.4);
+    box-shadow: 0 6px 28px rgba(157, 202, 120, 0.38);
 }

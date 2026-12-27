@@ -152,7 +152,12 @@
 }
 
 .langSegment:not(.active):hover {
-    color: var(--primary-start);
+    color: var(--accent-text);
+}
+
+.togglePlaceholder {
+    visibility: hidden;
+    pointer-events: none;
 }
 
 .bar {

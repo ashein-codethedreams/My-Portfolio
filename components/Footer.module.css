@@ -19,6 +19,10 @@
     max-width: 300px;
 }
 
+.footerLogo {
+    color: var(--text-white);
+}
+
 .footerLinks h4,
 .footerSocial h4 {
     color: var(--text-white);
@@ -63,7 +67,7 @@
 
 .footerSocialLinks a:hover {
     background: var(--primary-gradient);
-    color: var(--text-white);
+    color: var(--bg-dark);
     transform: translateY(-3px);
 }
 

@@ -113,11 +113,28 @@
     color: var(--text-heading);
     margin: 18px 0 24px;
     letter-spacing: -0.02em;
-    min-height: 1.35em;
+    min-height: 1.9em;
+    display: flex;
+    align-items: center;
 }
 
-.typing {
+.typingText {
+    display: inline-block;
+    line-height: 1.4;
+    min-height: 1.4em;
+    padding-right: 4px;
     border-right: 2px solid var(--primary-start);
+    animation: cursorBlink 1s step-end infinite;
+}
+
+@keyframes cursorBlink {
+    from,
+    to {
+        border-right-color: transparent;
+    }
+    50% {
+        border-right-color: var(--primary-start);
+    }
 }
 
 .mobileTitle {
@@ -243,6 +260,7 @@
 
     .heroTitle {
         min-height: 2.7em;
+        justify-content: center;
     }
 
     .typingText {
