@@ -214,6 +214,57 @@
     line-height: 1.6;
 }
 
+.metaCards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.metaCard {
+    padding: 20px 24px;
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-color);
+    transition:
+        border-color var(--transition-base),
+        background var(--transition-theme);
+}
+
+.metaCard:hover {
+    border-color: var(--primary-start);
+}
+
+.metaLabel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 8px;
+}
+
+.metaCard h3 {
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+}
+
+.metaCard p {
+    font-size: 0.84rem;
+    line-height: 1.6;
+}
+
+.metaPeriod {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+}
+
 @media (max-width: 1024px) {
     .profilePhotoOuter {
         width: 280px;
@@ -245,7 +296,8 @@
 }
 
 @media (max-width: 480px) {
-    .expertiseCards {
+    .expertiseCards,
+    .metaCards {
         grid-template-columns: 1fr;
     }
 

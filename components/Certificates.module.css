@@ -22,6 +22,38 @@
     box-shadow: var(--shadow-md);
 }
 
+.featuredCard {
+    grid-column: 1 / -1;
+    padding: 38px 42px;
+    gap: 28px;
+    align-items: center;
+    border-color: var(--primary-start);
+    border-left: 4px solid var(--primary-start);
+    background: linear-gradient(135deg, rgba(157, 202, 120, 0.08) 0%, var(--bg-card) 55%);
+    box-shadow: var(--shadow-md);
+}
+
+.featuredCard .certificateIcon {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+}
+
+.featuredCard .certificateContent h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+.featuredCard .certificateDescription {
+    font-size: 0.96rem;
+    max-width: 720px;
+}
+
+.certificateBadgeRow {
+    margin-bottom: 10px;
+}
+
 .certificateIcon {
     width: 56px;
     height: 56px;
@@ -76,5 +108,14 @@
         flex-direction: column;
         text-align: center;
         align-items: center;
+    }
+
+    .featuredCard {
+        padding: 28px 22px;
+    }
+
+    .certificateBadgeRow {
+        display: flex;
+        justify-content: center;
     }
 }

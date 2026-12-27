@@ -67,16 +67,32 @@ export const aboutData = {
     },
     education: {
         en: {
+            label: 'Education',
             school: 'University of Mandalay',
             major: 'Computer Science',
             period: 'Dec 2015 – Mar 2020',
             note: 'Completed 5th year',
         },
         ja: {
+            label: '学歴',
             school: 'マンダレー大学',
             major: 'コンピュータサイエンス専攻',
             period: '2015年12月 ～ 2020年3月',
             note: '5年生修了',
+        },
+    },
+    roadmap: {
+        en: {
+            label: 'Next 3 Years',
+            title: 'Senior Software Developer',
+            description:
+                'Expanding from frontend into backend (Java / Golang) and AI (Python) to build end-to-end systems.',
+        },
+        ja: {
+            label: '今後の目標（3年後）',
+            title: 'シニアソフトウェア開発者',
+            description:
+                'フロントエンドに加え、バックエンド（Java / Golang）とAI（Python）を学び、幅広く開発できるエンジニアへ。',
         },
     },
     en: {
@@ -249,6 +265,8 @@ export const certificates = {
             title: 'Fundamental Information Technology Engineer (FE)',
             issuer: 'Myanmar Computer Federation (MCF) / ITPEC',
             year: 'Apr 2026',
+            badge: 'National IT Credential',
+            featured: true,
             description:
                 'National IT engineer standard exam in Asian regions (ITPEC) verifying fundamental knowledge of software engineering, algorithms, and system design.',
         },
@@ -307,6 +325,8 @@ export const certificates = {
             title: '基本情報技術者試験 (FE)',
             issuer: 'ミャンマーコンピュータフェデレーション (MCF) / ITPEC',
             year: '2026年4月',
+            badge: '国家試験資格・ITPEC',
+            featured: true,
             description:
                 'アジア共通統一試験（ITPEC）における、ソフトウェアエンジニアリング、アルゴリズム、システム設計の基礎能力を証明する国家試験。',
         },

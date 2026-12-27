@@ -13,6 +13,8 @@ export default function About() {
 
     const t = aboutData[lang] ?? aboutData.en;
     const header = aboutData.sectionHeader[lang] ?? aboutData.sectionHeader.en;
+    const education = aboutData.education[lang] ?? aboutData.education.en;
+    const roadmap = aboutData.roadmap[lang] ?? aboutData.roadmap.en;
 
     return (
         <section className="section section-even" id="about">
@@ -77,6 +79,25 @@ export default function About() {
                                     <p>{item.description}</p>
                                 </div>
                             ))}
+                        </div>
+                        <div className={styles.metaCards}>
+                            <div className={styles.metaCard}>
+                                <span className={styles.metaLabel}>
+                                    <Icon name="graduation-cap" size={14} /> {education.label}
+                                </span>
+                                <h3>{education.school}</h3>
+                                <p>
+                                    {education.major} · {education.note}
+                                </p>
+                                <span className={styles.metaPeriod}>{education.period}</span>
+                            </div>
+                            <div className={styles.metaCard}>
+                                <span className={styles.metaLabel}>
+                                    <Icon name="rocket" size={14} /> {roadmap.label}
+                                </span>
+                                <h3>{roadmap.title}</h3>
+                                <p>{roadmap.description}</p>
+                            </div>
                         </div>
                     </Reveal>
                 </div>

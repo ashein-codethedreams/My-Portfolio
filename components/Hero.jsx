@@ -105,6 +105,9 @@ export default function Hero() {
                     <p className={styles.heroGreeting}>
                         <span className={styles.wave}>👋</span> {t.greeting}
                     </p>
+                    {lang === 'ja' && heroData.furigana && (
+                        <p className={styles.heroFurigana}>{heroData.furigana}</p>
+                    )}
                     <h1 className={styles.heroName}>{heroData.name[lang] ?? heroData.name.en}</h1>
                     <p className={styles.heroTitle}>
                         <span className="sr-only">{roles[0]}</span>
@@ -137,9 +140,11 @@ export default function Hero() {
                         linkClassName={styles.socialLink}
                     />
                     <div className={styles.heroMeta}>
-                        <span>{lang === 'ja' ? '現在' : 'STATUS'}</span>
+                        <span>{lang === 'ja' ? '希望・資格' : 'STATUS'}</span>
                         <strong>
-                            {lang === 'ja' ? '新しい機会にオープン' : 'OPEN TO OPPORTUNITIES'}
+                            {lang === 'ja'
+                                ? '日本国内勤務希望 · JLPT N3 · 基本情報技術者 (FE)'
+                                : 'OPEN TO OPPORTUNITIES · JLPT N3 · FE CERTIFIED'}
                         </strong>
                     </div>
                 </div>

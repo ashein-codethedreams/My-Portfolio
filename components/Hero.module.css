@@ -98,6 +98,14 @@
     transform-origin: 70% 70%;
 }
 
+.heroFurigana {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--accent-text);
+    margin-bottom: 4px;
+}
+
 .heroName {
     font-size: clamp(3rem, 6.2vw, 5.6rem);
     font-weight: 800;

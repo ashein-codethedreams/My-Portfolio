@@ -4,6 +4,7 @@ import styles from './Certificates.module.css';
 import SectionHeader from './SectionHeader';
 import Icon from './Icon';
 import Reveal from './Reveal';
+import Badge from './Badge';
 import { certificates } from '@/data/portfolio';
 import { useLanguage } from '@/hooks/useLanguage';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -32,14 +33,21 @@ function CertificateCard({ cert, disableTilt }) {
 
     return (
         <Reveal
-            className={styles.certificateCard}
+            className={`${styles.certificateCard} ${cert.featured ? styles.featuredCard : ''}`}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
         >
             <div className={styles.certificateIcon}>
-                <Icon name={cert.icon} size={22} />
+                <Icon name={cert.icon} size={cert.featured ? 28 : 22} />
             </div>
             <div className={styles.certificateContent}>
+                {cert.badge && (
+                    <div className={styles.certificateBadgeRow}>
+                        <Badge variant="accent" icon="award">
+                            {cert.badge}
+                        </Badge>
+                    </div>
+                )}
                 <h3>{cert.title}</h3>
                 <p className={styles.certificateIssuer}>{cert.issuer}</p>
                 <p className={styles.certificateDate}>
