@@ -43,7 +43,7 @@ export default function About() {
                             <div className={styles.profileExpTag}>
                                 <Icon name="code" size={18} />
                                 <div>
-                                    <span className={styles.profileExpNum}>3+</span>
+                                    <span className={styles.profileExpNum}>3.5+</span>
                                     <span className={styles.profileExpLabel}>
                                         {lang === 'ja' ? '年の経験' : 'Years Exp.'}
                                     </span>

@@ -54,9 +54,16 @@ export default function Skills() {
                                     return (
                                         <div key={skill.name} className={styles.skillItem}>
                                             <div className={styles.skillInfo}>
-                                                <span className={styles.skillName}>
-                                                    {skill.name}
-                                                </span>
+                                                <div className={styles.skillLabel}>
+                                                    <span className={styles.skillName}>
+                                                        {skill.name}
+                                                    </span>
+                                                    {skill.years && (
+                                                        <span className={styles.skillYears}>
+                                                            {skill.years}
+                                                        </span>
+                                                    )}
+                                                </div>
                                                 <div className={styles.skillMeta}>
                                                     <Badge variant={TIER_VARIANT[skill.tier]}>
                                                         {tierLabel}

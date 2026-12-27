@@ -81,10 +81,24 @@
     gap: 16px;
 }
 
+.skillLabel {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
 .skillName {
     font-weight: 600;
     font-size: 0.92rem;
     color: var(--text-heading);
+}
+
+.skillYears {
+    font-size: 0.74rem;
+    color: var(--text-light);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
 }
 
 .skillMeta {
