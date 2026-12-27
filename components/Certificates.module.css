@@ -1,70 +1,49 @@
 .certificatesGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
 }
 
 .certificateCard {
-    background: var(--bg-card);
-    border-radius: var(--radius-lg);
-    padding: 32px;
-    box-shadow: var(--shadow-sm);
-    border: 1px solid var(--border-subtle);
+    background: transparent;
+    border-radius: 0;
+    padding: 24px 8px;
+    box-shadow: none;
+    border: 0;
+    border-bottom: 1px solid var(--border-color);
     transition:
-        all var(--transition-base),
-        background var(--transition-theme);
+        background var(--transition-fast),
+        padding-left var(--transition-fast),
+        border-color var(--transition-theme);
     display: flex;
+    align-items: flex-start;
     gap: 20px;
 }
 
 .certificateCard:hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-}
-
-.featuredCard {
-    grid-column: 1 / -1;
-    padding: 38px 42px;
-    gap: 28px;
-    align-items: center;
-    border-color: var(--primary-start);
-    border-left: 4px solid var(--primary-start);
-    background: linear-gradient(135deg, rgba(157, 202, 120, 0.08) 0%, var(--bg-card) 55%);
-    box-shadow: var(--shadow-md);
-}
-
-.featuredCard .certificateIcon {
-    width: 72px;
-    height: 72px;
-    min-width: 72px;
-}
-
-.featuredCard .certificateContent h3 {
-    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
-    margin-bottom: 6px;
-    letter-spacing: -0.02em;
-}
-
-.featuredCard .certificateDescription {
-    font-size: 0.96rem;
-    max-width: 720px;
-}
-
-.certificateBadgeRow {
-    margin-bottom: 10px;
+    transform: none;
+    box-shadow: none;
+    background: rgba(157, 202, 120, 0.05);
+    padding-left: 14px;
 }
 
 .certificateIcon {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: var(--radius-md);
-    background: var(--primary-gradient);
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    border-radius: var(--radius-sm);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--bg-dark);
-    font-size: 1.4rem;
+    color: var(--accent-text);
+    font-size: 1.15rem;
+}
+
+.certificateContent {
+    flex: 1;
+    min-width: 0;
 }
 
 .certificateContent h3 {
@@ -85,33 +64,75 @@
     gap: 6px;
     font-size: 0.8rem;
     color: var(--text-light);
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .certificateDescription {
     font-size: 0.875rem;
-    line-height: 1.6;
+    line-height: 1.65;
+    max-width: 780px;
 }
 
-@media (max-width: 1024px) {
-    .certificatesGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+.featuredCard {
+    margin-bottom: 12px;
+    padding: 36px 40px;
+    gap: 28px;
+    align-items: center;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--primary-start);
+    border-left: 4px solid var(--primary-start);
+    background: linear-gradient(135deg, rgba(157, 202, 120, 0.09) 0%, var(--bg-card) 55%);
+    box-shadow: var(--shadow-md);
+}
+
+.featuredCard:hover {
+    background: linear-gradient(135deg, rgba(157, 202, 120, 0.12) 0%, var(--bg-card) 55%);
+    padding-left: 40px;
+    box-shadow: var(--shadow-lg);
+}
+
+.featuredCard .certificateIcon {
+    width: 72px;
+    height: 72px;
+    min-width: 72px;
+    background: var(--primary-gradient);
+    border: 0;
+    color: var(--bg-dark);
+}
+
+.featuredCard .certificateContent h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+}
+
+.featuredCard .certificateDescription {
+    font-size: 0.96rem;
+    max-width: 720px;
+}
+
+.certificateBadgeRow {
+    margin-bottom: 10px;
 }
 
 @media (max-width: 768px) {
-    .certificatesGrid {
-        grid-template-columns: 1fr;
-    }
-
     .certificateCard {
         flex-direction: column;
         text-align: center;
         align-items: center;
+        padding: 24px 12px;
+    }
+
+    .certificateCard:hover {
+        padding-left: 12px;
     }
 
     .featuredCard {
         padding: 28px 22px;
+    }
+
+    .featuredCard:hover {
+        padding-left: 22px;
     }
 
     .certificateBadgeRow {
