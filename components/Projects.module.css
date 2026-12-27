@@ -94,11 +94,11 @@
 }
 
 .projectCard {
-    display: grid;
-    grid-template-rows: auto 1fr;
-    gap: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
     min-width: 0;
-    padding: 28px;
+    padding: 20px 22px;
     background: var(--bg-card);
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-subtle);
@@ -117,6 +117,7 @@
 
 .featuredProject {
     grid-column: 1 / -1;
+    padding: 26px 28px;
 }
 
 .projectHeader {
@@ -188,11 +189,116 @@
     border-color: var(--primary-start);
 }
 
+.previewFrame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 132px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--bg-secondary);
+    overflow: hidden;
+    cursor: zoom-in;
+    flex-shrink: 0;
+    transition: border-color var(--transition-fast);
+}
+
+.featuredProject .previewFrame {
+    height: 220px;
+}
+
+.previewFrame:hover {
+    border-color: var(--primary-start);
+}
+
+.previewImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.35s ease;
+}
+
+.previewFrame:hover .previewImage {
+    transform: scale(1.03);
+}
+
+.lightboxBackdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background: rgba(11, 17, 26, 0.82);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.lightboxContent {
+    width: min(1040px, 100%);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.lightboxHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text-heading);
+}
+
+.lightboxClose {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border-color);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--text-heading);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.lightboxClose:hover {
+    background: var(--primary-start);
+    border-color: var(--primary-start);
+    color: var(--bg-dark);
+}
+
+.lightboxImage {
+    width: 100%;
+    height: auto;
+    max-height: 78vh;
+    object-fit: contain;
+    display: block;
+    background: var(--bg-secondary);
+}
+
 .projectBody {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(230px, 0.9fr);
+    grid-template-columns: 1fr;
     align-items: start;
-    gap: 36px;
+    gap: 14px;
+}
+
+.featuredProject .projectBody {
+    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+    gap: 32px;
 }
 
 .projectInfo {
@@ -202,17 +308,21 @@
 }
 
 .projectTitle {
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     color: var(--text-heading);
-    font-size: clamp(1.2rem, 2vw, 1.6rem);
-    letter-spacing: -0.04em;
+    font-size: 1.15rem;
+    letter-spacing: -0.03em;
+}
+
+.featuredProject .projectTitle {
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
 }
 
 .projectDetailsRow {
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .detailChip {
@@ -226,16 +336,16 @@
 }
 
 .projectDescription {
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     color: var(--text-body);
-    font-size: 0.9rem;
-    line-height: 1.75;
+    font-size: 0.86rem;
+    line-height: 1.6;
 }
 
 .projectTags {
     display: flex;
     flex-wrap: wrap;
-    gap: 7px;
+    gap: 6px;
 }
 
 .tag {
@@ -248,14 +358,20 @@
 }
 
 .projectHighlights {
-    padding: 2px 0 2px 20px;
+    padding: 12px 0 0;
+    border-top: 1px solid var(--border-color);
+}
+
+.featuredProject .projectHighlights {
+    padding: 2px 0 2px 24px;
+    border-top: 0;
     border-left: 1px solid var(--border-color);
 }
 
 .highlightsLabel {
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     color: var(--text-light);
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -263,7 +379,7 @@
 
 .highlightsList {
     display: grid;
-    gap: 10px;
+    gap: 6px;
     list-style: none;
 }
 
@@ -271,8 +387,8 @@
     position: relative;
     padding-left: 14px;
     color: var(--text-heading);
-    font-size: 0.82rem;
-    line-height: 1.55;
+    font-size: 0.8rem;
+    line-height: 1.5;
 }
 
 .highlightsList li::before {
@@ -371,6 +487,17 @@
     font-variant-numeric: tabular-nums;
 }
 
+.tableLiveLink {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent-text);
+    transition: opacity var(--transition-fast);
+}
+
+.tableLiveLink:hover {
+    opacity: 0.7;
+}
+
 .tableProjectDesc {
     font-size: 0.8rem;
     line-height: 1.55;
@@ -405,13 +532,13 @@
 }
 
 @media (max-width: 1024px) {
-    .projectBody {
+    .featuredProject .projectBody {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 16px;
     }
 
-    .projectHighlights {
-        padding: 16px 0 0;
+    .featuredProject .projectHighlights {
+        padding: 12px 0 0;
         border-top: 1px solid var(--border-color);
         border-left: 0;
     }

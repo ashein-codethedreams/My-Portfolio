@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import styles from './Projects.module.css';
 import SectionHeader from './SectionHeader';
 import Icon from './Icon';
@@ -11,7 +12,7 @@ import { useLanguage } from '@/hooks/useLanguage';
 
 const ALL_CATEGORY = '__all__';
 
-function ProjectCard({ project, index, isFeatured, labels, lang }) {
+function ProjectCard({ project, index, isFeatured, labels, lang, onPreview }) {
     const hasLiveLink = project.live && project.live !== '#';
     const hasGithubLink = project.github && project.github !== '#';
     const isInProgress = project.status === 'in-progress';
@@ -66,6 +67,26 @@ function ProjectCard({ project, index, isFeatured, labels, lang }) {
                     )}
                 </div>
             </div>
+            {project.image && (
+                <button
+                    type="button"
+                    className={styles.previewFrame}
+                    onClick={() => onPreview(project)}
+                    aria-label={
+                        lang === 'ja'
+                            ? `${project.title} のスクリーンショットを拡大`
+                            : `View screenshot of ${project.title}`
+                    }
+                >
+                    <Image
+                        src={project.image}
+                        alt={project.title}
+                        width={1000}
+                        height={460}
+                        className={styles.previewImage}
+                    />
+                </button>
+            )}
             <div className={styles.projectBody}>
                 <div className={styles.projectInfo}>
                     <h3 className={styles.projectTitle}>{project.title}</h3>
@@ -137,6 +158,18 @@ function CareerSheetTable({ list, labels, lang }) {
                                         {String(index + 1).padStart(2, '0')}
                                     </span>
                                     <strong>{project.title}</strong>
+                                    {project.live && project.live !== '#' && (
+                                        <a
+                                            href={project.live}
+                                            className={styles.tableLiveLink}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={labels.liveDemo}
+                                            title={labels.liveDemo}
+                                        >
+                                            <Icon name="external-link" size={13} />
+                                        </a>
+                                    )}
                                     {project.status === 'in-progress' && (
                                         <Badge variant="accent">{labels.inProgress}</Badge>
                                     )}
@@ -178,6 +211,16 @@ export default function Projects() {
     const { lang } = useLanguage();
     const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORY);
     const [viewMode, setViewMode] = useState('cards');
+    const [previewProject, setPreviewProject] = useState(null);
+
+    useEffect(() => {
+        if (!previewProject) return undefined;
+        const onKeyDown = (event) => {
+            if (event.key === 'Escape') setPreviewProject(null);
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => document.removeEventListener('keydown', onKeyDown);
+    }, [previewProject]);
 
     const list = useMemo(() => projects[lang] ?? projects.en, [lang]);
     const header = projects.sectionHeader[lang] ?? projects.sectionHeader.en;
@@ -275,6 +318,7 @@ export default function Projects() {
                                 isFeatured={activeCategory === ALL_CATEGORY && index === 0}
                                 labels={labels}
                                 lang={lang}
+                                onPreview={setPreviewProject}
                             />
                         ))}
                     </div>
@@ -282,6 +326,37 @@ export default function Projects() {
                     <CareerSheetTable list={filteredProjects} labels={labels} lang={lang} />
                 )}
             </div>
+
+            {previewProject && (
+                <div
+                    className={styles.lightboxBackdrop}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={previewProject.title}
+                    onClick={() => setPreviewProject(null)}
+                >
+                    <div className={styles.lightboxContent} onClick={(e) => e.stopPropagation()}>
+                        <div className={styles.lightboxHeader}>
+                            <span>{previewProject.title}</span>
+                            <button
+                                type="button"
+                                className={styles.lightboxClose}
+                                onClick={() => setPreviewProject(null)}
+                                aria-label={lang === 'ja' ? '閉じる' : 'Close preview'}
+                            >
+                                ×
+                            </button>
+                        </div>
+                        <Image
+                            src={previewProject.image}
+                            alt={previewProject.title}
+                            width={1600}
+                            height={900}
+                            className={styles.lightboxImage}
+                        />
+                    </div>
+                </div>
+            )}
         </section>
     );
 }
